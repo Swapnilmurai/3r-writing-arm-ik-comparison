@@ -1,0 +1,17 @@
+method,mode,events,PASS,step_count_match,direction_match,cumulative_counters_match_every_interval,unique_timestamps,mock_lateness_us_max,mock_lateness_us_p99,events_after_estop
+Analytic,run,7333,True,True,True,True,True,2.0,2.0,
+Analytic,run_back,7333,True,True,True,True,True,2.0,2.0,
+Analytic,estop,2898,True,,,,,,,0
+Analytic,bad_counter,0,True,,,,,,,
+NullSpace,run,7152,True,True,True,True,True,2.0,2.0,
+NullSpace,run_back,7152,True,True,True,True,True,2.0,2.0,
+NullSpace,estop,2837,True,,,,,,,0
+NullSpace,bad_counter,0,True,,,,,,,
+ANN,run,7425,True,True,True,True,True,2.6666666666715173,2.6666666666715173,
+ANN,run_back,7425,True,True,True,True,True,2.6666666716337204,2.6666666716337204,
+ANN,estop,2921,True,,,,,,,0
+ANN,bad_counter,0,True,,,,,,,
+ANN_FABRIK,run,7333,True,True,True,True,True,2.0,2.0,
+ANN_FABRIK,run_back,7333,True,True,True,True,True,2.0,2.0,
+ANN_FABRIK,estop,2898,True,,,,,,,0
+ANN_FABRIK,bad_counter,0,True,,,,,,,

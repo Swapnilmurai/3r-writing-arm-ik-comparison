@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+*.bak
+.venv/
+dist/
+.DS_Store
+# regenerated per-run logs and videos (large)
+results/phase_cd/phase_d*/*_seed*/
+results/phase_cd/phase_d*/Analytic/
+results/phase_cd/phase_d*/DLS_adaptive/
+results/phase_cd/phase_d*/NullSpace/
+results/phase_cd/phase_d*/Pseudoinverse/
+*.mp4
+# third-party record model (not redistributed, see README)
+arm3r_lalit.xml
+make_mujoco_model_lalit.py
+reference_lalit/
+# paper build files
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg

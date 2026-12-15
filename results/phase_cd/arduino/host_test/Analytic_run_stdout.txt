@@ -1,0 +1,87 @@
+ROBOT_stepper_runner (NOT physically validated). Commands: G R X Z S 1+ 1- 2+ 2- 3+ 3-
+table: Analytic, intervals 4960
+Put the arm in the HOME pose (-45,-45,-45 deg), then send Z, then G.
+preflight: table OK, intervals 4960, intervals above step-rate limit 0, step-acceleration warnings 1150
+running table
+t=1.0s interval 56/4960 counters 44,-42,-40
+t=2.0s interval 119/4960 counters 107,-125,-23
+t=3.0s interval 182/4960 counters 166,-197,-10
+t=4.0s interval 245/4960 counters 223,-260,-4
+t=5.0s interval 308/4960 counters 278,-315,-4
+t=6.0s interval 371/4960 counters 331,-362,-10
+t=7.1s interval 434/4960 counters 383,-404,-21
+t=8.1s interval 497/4960 counters 434,-439,-37
+t=9.1s interval 560/4960 counters 485,-468,-57
+t=10.1s interval 623/4960 counters 534,-492,-83
+t=11.1s interval 686/4960 counters 582,-511,-113
+t=12.2s interval 747/4960 counters 633,-531,-131
+t=13.2s interval 804/4960 counters 645,-502,-119
+t=14.2s interval 867/4960 counters 659,-477,-86
+t=15.2s interval 930/4960 counters 669,-451,-50
+t=16.2s interval 993/4960 counters 672,-417,-25
+t=17.2s interval 1044/4960 counters 713,-447,-23
+t=18.2s interval 1107/4960 counters 762,-479,-49
+t=19.2s interval 1170/4960 counters 782,-516,-90
+t=20.2s interval 1233/4960 counters 754,-532,-103
+t=21.2s interval 1296/4960 counters 704,-510,-83
+t=22.2s interval 1347/4960 counters 661,-477,-86
+t=23.2s interval 1409/4960 counters 685,-511,-137
+t=24.2s interval 1472/4960 counters 704,-539,-200
+t=25.3s interval 1530/4960 counters 725,-573,-241
+t=26.3s interval 1587/4960 counters 768,-593,-275
+t=27.3s interval 1650/4960 counters 822,-619,-302
+t=28.3s interval 1713/4960 counters 877,-626,-313
+t=29.3s interval 1776/4960 counters 909,-600,-301
+t=30.3s interval 1839/4960 counters 918,-562,-275
+t=31.3s interval 1902/4960 counters 909,-526,-231
+t=32.3s interval 1965/4960 counters 878,-495,-182
+t=33.3s interval 2028/4960 counters 839,-498,-155
+t=34.3s interval 2091/4960 counters 813,-518,-176
+t=35.3s interval 2154/4960 counters 801,-548,-205
+t=36.4s interval 2217/4960 counters 801,-585,-240
+t=37.4s interval 2280/4960 counters 829,-630,-265
+t=38.4s interval 2343/4960 counters 881,-652,-297
+t=39.4s interval 2406/4960 counters 935,-667,-333
+t=40.4s interval 2456/4960 counters 957,-653,-340
+t=41.4s interval 2519/4960 counters 963,-611,-318
+t=42.4s interval 2582/4960 counters 966,-571,-289
+t=43.4s interval 2645/4960 counters 965,-532,-257
+t=44.4s interval 2695/4960 counters 973,-509,-252
+t=45.4s interval 2758/4960 counters 1015,-509,-290
+t=46.4s interval 2821/4960 counters 1062,-544,-313
+t=47.4s interval 2884/4960 counters 1068,-588,-334
+t=48.4s interval 2947/4960 counters 1031,-608,-314
+t=49.4s interval 3010/4960 counters 985,-608,-270
+t=50.4s interval 3061/4960 counters 1013,-609,-296
+t=51.4s interval 3124/4960 counters 1063,-617,-331
+t=52.4s interval 3187/4960 counters 1105,-665,-344
+t=53.5s interval 3250/4960 counters 1087,-705,-348
+t=54.5s interval 3313/4960 counters 1036,-712,-312
+t=55.5s interval 3370/4960 counters 991,-709,-270
+t=56.5s interval 3431/4960 counters 1041,-712,-316
+t=57.5s interval 3494/4960 counters 1101,-720,-346
+t=58.6s interval 3557/4960 counters 1177,-736,-347
+t=59.6s interval 3620/4960 counters 1253,-747,-346
+t=60.6s interval 3683/4960 counters 1312,-735,-346
+t=61.6s interval 3746/4960 counters 1323,-694,-326
+t=62.6s interval 3809/4960 counters 1313,-658,-280
+t=63.6s interval 3872/4960 counters 1285,-625,-233
+t=64.6s interval 3935/4960 counters 1232,-590,-212
+t=65.6s interval 3998/4960 counters 1191,-599,-204
+t=66.6s interval 4061/4960 counters 1178,-632,-229
+t=67.6s interval 4124/4960 counters 1181,-668,-267
+t=68.6s interval 4187/4960 counters 1198,-705,-311
+t=69.6s interval 4250/4960 counters 1248,-744,-334
+t=70.6s interval 4313/4960 counters 1314,-748,-352
+t=71.6s interval 4376/4960 counters 1380,-742,-363
+t=72.7s interval 4439/4960 counters 1426,-717,-401
+t=73.7s interval 4489/4960 counters 1451,-692,-425
+t=74.7s interval 4552/4960 counters 1420,-648,-395
+t=75.7s interval 4615/4960 counters 1389,-605,-364
+t=76.7s interval 4678/4960 counters 1364,-569,-317
+t=77.7s interval 4734/4960 counters 1337,-532,-287
+t=78.7s interval 4795/4960 counters 1301,-550,-270
+t=79.8s interval 4846/4960 counters 1318,-546,-272
+t=80.8s interval 4909/4960 counters 1367,-546,-252
+DONE counters 1399,-537,-247 (expected 1399,-537,-247), max lateness us 2, steps later than 2 ms 0
+HOST_TEST_RESULT mode=run events=7333 net=1399,-537,-247 counters=1399,-537,-247 halted=0 pins_low=1

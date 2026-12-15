@@ -1,0 +1,9 @@
+{
+  "median_ann_seed_by_ik_rmse": 0,
+  "runs": {
+    "Analytic": "Analytic",
+    "NullSpace": "NullSpace",
+    "ANN": "ANN_seed0",
+    "ANN_FABRIK": "ANN_FABRIK_seed0"
+  }
+}

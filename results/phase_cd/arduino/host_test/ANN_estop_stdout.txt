@@ -1,0 +1,37 @@
+ROBOT_stepper_runner (NOT physically validated). Commands: G R X Z S 1+ 1- 2+ 2- 3+ 3-
+table: ANN, intervals 4960
+Put the arm in the HOME pose (-45,-45,-45 deg), then send Z, then G.
+preflight: table OK, intervals 4960, intervals above step-rate limit 0, step-acceleration warnings 1119
+running table
+t=1.0s interval 56/4960 counters 41,-39,-43
+t=2.0s interval 119/4960 counters 100,-116,-29
+t=3.0s interval 182/4960 counters 162,-188,-17
+t=4.0s interval 245/4960 counters 225,-261,-6
+t=5.0s interval 308/4960 counters 278,-308,-8
+t=6.0s interval 371/4960 counters 329,-352,-15
+t=7.1s interval 434/4960 counters 380,-399,-21
+t=8.1s interval 497/4960 counters 433,-441,-30
+t=9.1s interval 560/4960 counters 490,-474,-55
+t=10.1s interval 623/4960 counters 541,-499,-82
+t=11.1s interval 686/4960 counters 588,-512,-116
+t=12.2s interval 747/4960 counters 634,-524,-139
+t=13.2s interval 804/4960 counters 640,-490,-129
+t=14.2s interval 867/4960 counters 653,-460,-99
+t=15.2s interval 930/4960 counters 671,-439,-67
+t=16.2s interval 993/4960 counters 673,-412,-42
+t=17.2s interval 1044/4960 counters 714,-444,-38
+t=18.2s interval 1107/4960 counters 763,-478,-59
+t=19.2s interval 1170/4960 counters 783,-504,-105
+t=20.2s interval 1233/4960 counters 751,-514,-119
+t=21.2s interval 1296/4960 counters 698,-491,-98
+t=22.2s interval 1347/4960 counters 655,-460,-99
+t=23.2s interval 1409/4960 counters 681,-493,-151
+t=24.2s interval 1472/4960 counters 706,-525,-212
+t=25.3s interval 1530/4960 counters 729,-567,-249
+t=26.3s interval 1587/4960 counters 771,-592,-278
+t=27.3s interval 1650/4960 counters 828,-615,-313
+t=28.3s interval 1713/4960 counters 889,-622,-330
+t=29.3s interval 1776/4960 counters 916,-597,-312
+ESTOP (button) at interval 1820, counters 921,-567,-297
+Coils released. Re-home the arm by hand, send Z, or reset the board.
+HOST_TEST_RESULT mode=estop events=2921 net=921,-567,-297 counters=921,-567,-297 halted=1 pins_low=1

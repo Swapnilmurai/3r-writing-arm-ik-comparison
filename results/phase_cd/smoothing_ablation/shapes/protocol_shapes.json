@@ -1,0 +1,152 @@
+{
+  "filter": "zero-phase Gaussian (scipy.ndimage.gaussian_filter1d), mode nearest, on joint angles, before make_plan",
+  "sigma_waypoints": 5.0,
+  "model": "lalit",
+  "tasks": [
+    "circle",
+    "square"
+  ],
+  "change_vs_raw": {
+    "circle/Analytic": {
+      "max_joint_change_deg": 0.26477027490148874,
+      "start_change_deg": 0.26477027490148874,
+      "end_change_deg": 0.15944355206638317
+    },
+    "circle/DLS_adaptive": {
+      "max_joint_change_deg": 0.13670150581103443,
+      "start_change_deg": 0.13670150581103443,
+      "end_change_deg": 0.12530731557752092
+    },
+    "circle/Pseudoinverse": {
+      "max_joint_change_deg": 0.13670150581103443,
+      "start_change_deg": 0.13670150581103443,
+      "end_change_deg": 0.12530731557752092
+    },
+    "circle/NullSpace": {
+      "max_joint_change_deg": 0.1376694429969541,
+      "start_change_deg": 0.1376694429969541,
+      "end_change_deg": 0.11870462390799558
+    },
+    "circle/ANN_seed0": {
+      "max_joint_change_deg": 0.2561649003430673,
+      "start_change_deg": 0.2561649003430673,
+      "end_change_deg": 0.1720297970207289
+    },
+    "circle/ANN_seed1": {
+      "max_joint_change_deg": 0.2963752034283525,
+      "start_change_deg": 0.2963752034283525,
+      "end_change_deg": 0.17457487329750337
+    },
+    "circle/ANN_seed2": {
+      "max_joint_change_deg": 0.26182362017423666,
+      "start_change_deg": 0.26182362017423666,
+      "end_change_deg": 0.17073147968547303
+    },
+    "circle/ANN_seed3": {
+      "max_joint_change_deg": 0.27955413577742155,
+      "start_change_deg": 0.27955413577742155,
+      "end_change_deg": 0.16489496969108938
+    },
+    "circle/ANN_seed4": {
+      "max_joint_change_deg": 0.30925458670392164,
+      "start_change_deg": 0.30925458670392164,
+      "end_change_deg": 0.1514350551872706
+    },
+    "circle/ANN_FABRIK_seed0": {
+      "max_joint_change_deg": 0.26486015041392297,
+      "start_change_deg": 0.26486015041392297,
+      "end_change_deg": 0.1594702213945756
+    },
+    "circle/ANN_FABRIK_seed1": {
+      "max_joint_change_deg": 0.2648318987126598,
+      "start_change_deg": 0.2648318987126598,
+      "end_change_deg": 0.15936868746844424
+    },
+    "circle/ANN_FABRIK_seed2": {
+      "max_joint_change_deg": 0.2648298986462801,
+      "start_change_deg": 0.2648298986462801,
+      "end_change_deg": 0.15944069545890568
+    },
+    "circle/ANN_FABRIK_seed3": {
+      "max_joint_change_deg": 0.26485572658032747,
+      "start_change_deg": 0.26485572658032747,
+      "end_change_deg": 0.15939256166252566
+    },
+    "circle/ANN_FABRIK_seed4": {
+      "max_joint_change_deg": 0.2648800804258645,
+      "start_change_deg": 0.2648800804258645,
+      "end_change_deg": 0.15940004844532776
+    },
+    "square/Analytic": {
+      "max_joint_change_deg": 0.2910453495884842,
+      "start_change_deg": 0.2910453495884842,
+      "end_change_deg": 0.13497545011037554
+    },
+    "square/DLS_adaptive": {
+      "max_joint_change_deg": 0.18485882055533473,
+      "start_change_deg": 0.13721892835751592,
+      "end_change_deg": 0.12491404121412895
+    },
+    "square/Pseudoinverse": {
+      "max_joint_change_deg": 0.18485882055533473,
+      "start_change_deg": 0.13721892835751592,
+      "end_change_deg": 0.12491404121412895
+    },
+    "square/NullSpace": {
+      "max_joint_change_deg": 0.1658883574553676,
+      "start_change_deg": 0.13818670234506558,
+      "end_change_deg": 0.14111900611735922
+    },
+    "square/ANN_seed0": {
+      "max_joint_change_deg": 0.33222958679875964,
+      "start_change_deg": 0.33222958679875964,
+      "end_change_deg": 0.12661483374584626
+    },
+    "square/ANN_seed1": {
+      "max_joint_change_deg": 0.28752258844086453,
+      "start_change_deg": 0.28752258844086453,
+      "end_change_deg": 0.14976978112454178
+    },
+    "square/ANN_seed2": {
+      "max_joint_change_deg": 0.2489315252051668,
+      "start_change_deg": 0.2489315252051668,
+      "end_change_deg": 0.1351887914550635
+    },
+    "square/ANN_seed3": {
+      "max_joint_change_deg": 0.281031954753472,
+      "start_change_deg": 0.281031954753472,
+      "end_change_deg": 0.14426625663039097
+    },
+    "square/ANN_seed4": {
+      "max_joint_change_deg": 0.3496120618965291,
+      "start_change_deg": 0.3496120618965291,
+      "end_change_deg": 0.13721536341580431
+    },
+    "square/ANN_FABRIK_seed0": {
+      "max_joint_change_deg": 0.290887808270128,
+      "start_change_deg": 0.290887808270128,
+      "end_change_deg": 0.13497498475118133
+    },
+    "square/ANN_FABRIK_seed1": {
+      "max_joint_change_deg": 0.2910810083775181,
+      "start_change_deg": 0.2910810083775181,
+      "end_change_deg": 0.1349762978683461
+    },
+    "square/ANN_FABRIK_seed2": {
+      "max_joint_change_deg": 0.29109740861784456,
+      "start_change_deg": 0.29109740861784456,
+      "end_change_deg": 0.13497565471020392
+    },
+    "square/ANN_FABRIK_seed3": {
+      "max_joint_change_deg": 0.2911361943402259,
+      "start_change_deg": 0.2911361943402259,
+      "end_change_deg": 0.13500519617360895
+    },
+    "square/ANN_FABRIK_seed4": {
+      "max_joint_change_deg": 0.2910921475037699,
+      "start_change_deg": 0.2910921475037699,
+      "end_change_deg": 0.1349760497419781
+    }
+  },
+  "basis": "SIMULATED; step-rate/accel limits, servo values and torque limit are assumed"
+}

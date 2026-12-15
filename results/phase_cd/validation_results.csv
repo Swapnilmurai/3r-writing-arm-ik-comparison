@@ -1,0 +1,317 @@
+group,check,pass,detail
+runs,"14 run folders present (6 methods, ANN and ANN+FABRIK x 5 seeds)",True,"14: ['ANN_FABRIK_seed0', 'ANN_FABRIK_seed1', 'ANN_FABRIK_seed2', 'ANN_FABRIK_seed3', 'ANN_FABRIK_seed4', 'ANN_seed0', 'ANN_seed1', 'ANN_seed2', 'ANN_seed3', 'ANN_seed4', 'Analytic', 'DLS_adaptive', 'NullSpace', 'Pseudoinverse']"
+run:ANN_FABRIK_seed0,A columns exactly as specified,True,
+run:ANN_FABRIK_seed0,B columns exactly as specified,True,
+run:ANN_FABRIK_seed0,C columns exactly as specified,True,
+run:ANN_FABRIK_seed0,"4961 rows, waypoint_index 0..4960",True,
+run:ANN_FABRIK_seed0,"time strictly increasing and equal in A, B, C and Phase B",True,
+run:ANN_FABRIK_seed0,dq and ddq equal np.gradient of q (up to CSV rounding),True,max 3.50e-05
+run:ANN_FABRIK_seed0,desired path identical to the verified Phase B path,True,max 0.0e+00 mm
+run:ANN_FABRIK_seed0,error = simulated - desired; cartesian_error = hypot(error),True,
+run:ANN_FABRIK_seed0,"row 0 is the home pose (zero increments, zero cumulative)",True,
+run:ANN_FABRIK_seed0,cumulative = cumsum(incremental),True,
+run:ANN_FABRIK_seed0,direction = sign(incremental),True,
+run:ANN_FABRIK_seed0,cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step,True,max 0.500 half-steps
+run:ANN_FABRIK_seed0,waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported,True,IK waypoint-0 deviation from home 0.01 half-steps = 0.001 deg (largest joint)
+run:ANN_FABRIK_seed0,quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960,True,
+run:ANN_FABRIK_seed0,total |steps| equals phase_d_summary.csv,True,7333
+run:ANN_FABRIK_seed0,step-quantised joint angles in *_simulated.csv agree with the cumulative steps,True,
+run:ANN_FABRIK_seed0,checks.json present with the simulation-gate verdict,True,passes=True
+run:ANN_FABRIK_seed1,A columns exactly as specified,True,
+run:ANN_FABRIK_seed1,B columns exactly as specified,True,
+run:ANN_FABRIK_seed1,C columns exactly as specified,True,
+run:ANN_FABRIK_seed1,"4961 rows, waypoint_index 0..4960",True,
+run:ANN_FABRIK_seed1,"time strictly increasing and equal in A, B, C and Phase B",True,
+run:ANN_FABRIK_seed1,dq and ddq equal np.gradient of q (up to CSV rounding),True,max 3.54e-05
+run:ANN_FABRIK_seed1,desired path identical to the verified Phase B path,True,max 0.0e+00 mm
+run:ANN_FABRIK_seed1,error = simulated - desired; cartesian_error = hypot(error),True,
+run:ANN_FABRIK_seed1,"row 0 is the home pose (zero increments, zero cumulative)",True,
+run:ANN_FABRIK_seed1,cumulative = cumsum(incremental),True,
+run:ANN_FABRIK_seed1,direction = sign(incremental),True,
+run:ANN_FABRIK_seed1,cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step,True,max 0.500 half-steps
+run:ANN_FABRIK_seed1,waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported,True,IK waypoint-0 deviation from home 0.01 half-steps = 0.001 deg (largest joint)
+run:ANN_FABRIK_seed1,quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960,True,
+run:ANN_FABRIK_seed1,total |steps| equals phase_d_summary.csv,True,7333
+run:ANN_FABRIK_seed1,step-quantised joint angles in *_simulated.csv agree with the cumulative steps,True,
+run:ANN_FABRIK_seed1,checks.json present with the simulation-gate verdict,True,passes=True
+run:ANN_FABRIK_seed2,A columns exactly as specified,True,
+run:ANN_FABRIK_seed2,B columns exactly as specified,True,
+run:ANN_FABRIK_seed2,C columns exactly as specified,True,
+run:ANN_FABRIK_seed2,"4961 rows, waypoint_index 0..4960",True,
+run:ANN_FABRIK_seed2,"time strictly increasing and equal in A, B, C and Phase B",True,
+run:ANN_FABRIK_seed2,dq and ddq equal np.gradient of q (up to CSV rounding),True,max 3.56e-05
+run:ANN_FABRIK_seed2,desired path identical to the verified Phase B path,True,max 0.0e+00 mm
+run:ANN_FABRIK_seed2,error = simulated - desired; cartesian_error = hypot(error),True,
+run:ANN_FABRIK_seed2,"row 0 is the home pose (zero increments, zero cumulative)",True,
+run:ANN_FABRIK_seed2,cumulative = cumsum(incremental),True,
+run:ANN_FABRIK_seed2,direction = sign(incremental),True,
+run:ANN_FABRIK_seed2,cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step,True,max 0.500 half-steps
+run:ANN_FABRIK_seed2,waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported,True,IK waypoint-0 deviation from home 0.01 half-steps = 0.001 deg (largest joint)
+run:ANN_FABRIK_seed2,quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960,True,
+run:ANN_FABRIK_seed2,total |steps| equals phase_d_summary.csv,True,7333
+run:ANN_FABRIK_seed2,step-quantised joint angles in *_simulated.csv agree with the cumulative steps,True,
+run:ANN_FABRIK_seed2,checks.json present with the simulation-gate verdict,True,passes=True
+run:ANN_FABRIK_seed3,A columns exactly as specified,True,
+run:ANN_FABRIK_seed3,B columns exactly as specified,True,
+run:ANN_FABRIK_seed3,C columns exactly as specified,True,
+run:ANN_FABRIK_seed3,"4961 rows, waypoint_index 0..4960",True,
+run:ANN_FABRIK_seed3,"time strictly increasing and equal in A, B, C and Phase B",True,
+run:ANN_FABRIK_seed3,dq and ddq equal np.gradient of q (up to CSV rounding),True,max 3.50e-05
+run:ANN_FABRIK_seed3,desired path identical to the verified Phase B path,True,max 0.0e+00 mm
+run:ANN_FABRIK_seed3,error = simulated - desired; cartesian_error = hypot(error),True,
+run:ANN_FABRIK_seed3,"row 0 is the home pose (zero increments, zero cumulative)",True,
+run:ANN_FABRIK_seed3,cumulative = cumsum(incremental),True,
+run:ANN_FABRIK_seed3,direction = sign(incremental),True,
+run:ANN_FABRIK_seed3,cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step,True,max 0.500 half-steps
+run:ANN_FABRIK_seed3,waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported,True,IK waypoint-0 deviation from home 0.01 half-steps = 0.001 deg (largest joint)
+run:ANN_FABRIK_seed3,quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960,True,
+run:ANN_FABRIK_seed3,total |steps| equals phase_d_summary.csv,True,7333
+run:ANN_FABRIK_seed3,step-quantised joint angles in *_simulated.csv agree with the cumulative steps,True,
+run:ANN_FABRIK_seed3,checks.json present with the simulation-gate verdict,True,passes=True
+run:ANN_FABRIK_seed4,A columns exactly as specified,True,
+run:ANN_FABRIK_seed4,B columns exactly as specified,True,
+run:ANN_FABRIK_seed4,C columns exactly as specified,True,
+run:ANN_FABRIK_seed4,"4961 rows, waypoint_index 0..4960",True,
+run:ANN_FABRIK_seed4,"time strictly increasing and equal in A, B, C and Phase B",True,
+run:ANN_FABRIK_seed4,dq and ddq equal np.gradient of q (up to CSV rounding),True,max 3.50e-05
+run:ANN_FABRIK_seed4,desired path identical to the verified Phase B path,True,max 0.0e+00 mm
+run:ANN_FABRIK_seed4,error = simulated - desired; cartesian_error = hypot(error),True,
+run:ANN_FABRIK_seed4,"row 0 is the home pose (zero increments, zero cumulative)",True,
+run:ANN_FABRIK_seed4,cumulative = cumsum(incremental),True,
+run:ANN_FABRIK_seed4,direction = sign(incremental),True,
+run:ANN_FABRIK_seed4,cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step,True,max 0.500 half-steps
+run:ANN_FABRIK_seed4,waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported,True,IK waypoint-0 deviation from home 0.01 half-steps = 0.001 deg (largest joint)
+run:ANN_FABRIK_seed4,quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960,True,
+run:ANN_FABRIK_seed4,total |steps| equals phase_d_summary.csv,True,7333
+run:ANN_FABRIK_seed4,step-quantised joint angles in *_simulated.csv agree with the cumulative steps,True,
+run:ANN_FABRIK_seed4,checks.json present with the simulation-gate verdict,True,passes=True
+run:ANN_seed0,A columns exactly as specified,True,
+run:ANN_seed0,B columns exactly as specified,True,
+run:ANN_seed0,C columns exactly as specified,True,
+run:ANN_seed0,"4961 rows, waypoint_index 0..4960",True,
+run:ANN_seed0,"time strictly increasing and equal in A, B, C and Phase B",True,
+run:ANN_seed0,dq and ddq equal np.gradient of q (up to CSV rounding),True,max 3.59e-05
+run:ANN_seed0,desired path identical to the verified Phase B path,True,max 0.0e+00 mm
+run:ANN_seed0,error = simulated - desired; cartesian_error = hypot(error),True,
+run:ANN_seed0,"row 0 is the home pose (zero increments, zero cumulative)",True,
+run:ANN_seed0,cumulative = cumsum(incremental),True,
+run:ANN_seed0,direction = sign(incremental),True,
+run:ANN_seed0,cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step,True,max 0.500 half-steps
+run:ANN_seed0,waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported,True,IK waypoint-0 deviation from home 6.41 half-steps = 0.563 deg (largest joint)
+run:ANN_seed0,quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960,True,
+run:ANN_seed0,total |steps| equals phase_d_summary.csv,True,7364
+run:ANN_seed0,step-quantised joint angles in *_simulated.csv agree with the cumulative steps,True,
+run:ANN_seed0,checks.json present with the simulation-gate verdict,True,passes=True
+run:ANN_seed1,A columns exactly as specified,True,
+run:ANN_seed1,B columns exactly as specified,True,
+run:ANN_seed1,C columns exactly as specified,True,
+run:ANN_seed1,"4961 rows, waypoint_index 0..4960",True,
+run:ANN_seed1,"time strictly increasing and equal in A, B, C and Phase B",True,
+run:ANN_seed1,dq and ddq equal np.gradient of q (up to CSV rounding),True,max 3.50e-05
+run:ANN_seed1,desired path identical to the verified Phase B path,True,max 0.0e+00 mm
+run:ANN_seed1,error = simulated - desired; cartesian_error = hypot(error),True,
+run:ANN_seed1,"row 0 is the home pose (zero increments, zero cumulative)",True,
+run:ANN_seed1,cumulative = cumsum(incremental),True,
+run:ANN_seed1,direction = sign(incremental),True,
+run:ANN_seed1,cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step,True,max 0.500 half-steps
+run:ANN_seed1,waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported,True,IK waypoint-0 deviation from home 18.09 half-steps = 1.590 deg (largest joint)
+run:ANN_seed1,quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960,True,
+run:ANN_seed1,total |steps| equals phase_d_summary.csv,True,7359
+run:ANN_seed1,step-quantised joint angles in *_simulated.csv agree with the cumulative steps,True,
+run:ANN_seed1,checks.json present with the simulation-gate verdict,True,passes=False
+run:ANN_seed2,A columns exactly as specified,True,
+run:ANN_seed2,B columns exactly as specified,True,
+run:ANN_seed2,C columns exactly as specified,True,
+run:ANN_seed2,"4961 rows, waypoint_index 0..4960",True,
+run:ANN_seed2,"time strictly increasing and equal in A, B, C and Phase B",True,
+run:ANN_seed2,dq and ddq equal np.gradient of q (up to CSV rounding),True,max 3.51e-05
+run:ANN_seed2,desired path identical to the verified Phase B path,True,max 0.0e+00 mm
+run:ANN_seed2,error = simulated - desired; cartesian_error = hypot(error),True,
+run:ANN_seed2,"row 0 is the home pose (zero increments, zero cumulative)",True,
+run:ANN_seed2,cumulative = cumsum(incremental),True,
+run:ANN_seed2,direction = sign(incremental),True,
+run:ANN_seed2,cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step,True,max 0.500 half-steps
+run:ANN_seed2,waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported,True,IK waypoint-0 deviation from home 11.75 half-steps = 1.032 deg (largest joint)
+run:ANN_seed2,quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960,True,
+run:ANN_seed2,total |steps| equals phase_d_summary.csv,True,7492
+run:ANN_seed2,step-quantised joint angles in *_simulated.csv agree with the cumulative steps,True,
+run:ANN_seed2,checks.json present with the simulation-gate verdict,True,passes=True
+run:ANN_seed3,A columns exactly as specified,True,
+run:ANN_seed3,B columns exactly as specified,True,
+run:ANN_seed3,C columns exactly as specified,True,
+run:ANN_seed3,"4961 rows, waypoint_index 0..4960",True,
+run:ANN_seed3,"time strictly increasing and equal in A, B, C and Phase B",True,
+run:ANN_seed3,dq and ddq equal np.gradient of q (up to CSV rounding),True,max 3.53e-05
+run:ANN_seed3,desired path identical to the verified Phase B path,True,max 0.0e+00 mm
+run:ANN_seed3,error = simulated - desired; cartesian_error = hypot(error),True,
+run:ANN_seed3,"row 0 is the home pose (zero increments, zero cumulative)",True,
+run:ANN_seed3,cumulative = cumsum(incremental),True,
+run:ANN_seed3,direction = sign(incremental),True,
+run:ANN_seed3,cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step,True,max 0.500 half-steps
+run:ANN_seed3,waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported,True,IK waypoint-0 deviation from home 6.31 half-steps = 0.555 deg (largest joint)
+run:ANN_seed3,quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960,True,
+run:ANN_seed3,total |steps| equals phase_d_summary.csv,True,7350
+run:ANN_seed3,step-quantised joint angles in *_simulated.csv agree with the cumulative steps,True,
+run:ANN_seed3,checks.json present with the simulation-gate verdict,True,passes=False
+run:ANN_seed4,A columns exactly as specified,True,
+run:ANN_seed4,B columns exactly as specified,True,
+run:ANN_seed4,C columns exactly as specified,True,
+run:ANN_seed4,"4961 rows, waypoint_index 0..4960",True,
+run:ANN_seed4,"time strictly increasing and equal in A, B, C and Phase B",True,
+run:ANN_seed4,dq and ddq equal np.gradient of q (up to CSV rounding),True,max 3.50e-05
+run:ANN_seed4,desired path identical to the verified Phase B path,True,max 0.0e+00 mm
+run:ANN_seed4,error = simulated - desired; cartesian_error = hypot(error),True,
+run:ANN_seed4,"row 0 is the home pose (zero increments, zero cumulative)",True,
+run:ANN_seed4,cumulative = cumsum(incremental),True,
+run:ANN_seed4,direction = sign(incremental),True,
+run:ANN_seed4,cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step,True,max 0.500 half-steps
+run:ANN_seed4,waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported,True,IK waypoint-0 deviation from home 1.73 half-steps = 0.152 deg (largest joint)
+run:ANN_seed4,quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960,True,
+run:ANN_seed4,total |steps| equals phase_d_summary.csv,True,7425
+run:ANN_seed4,step-quantised joint angles in *_simulated.csv agree with the cumulative steps,True,
+run:ANN_seed4,checks.json present with the simulation-gate verdict,True,passes=True
+run:Analytic,A columns exactly as specified,True,
+run:Analytic,B columns exactly as specified,True,
+run:Analytic,C columns exactly as specified,True,
+run:Analytic,"4961 rows, waypoint_index 0..4960",True,
+run:Analytic,"time strictly increasing and equal in A, B, C and Phase B",True,
+run:Analytic,dq and ddq equal np.gradient of q (up to CSV rounding),True,max 3.53e-05
+run:Analytic,desired path identical to the verified Phase B path,True,max 0.0e+00 mm
+run:Analytic,error = simulated - desired; cartesian_error = hypot(error),True,
+run:Analytic,"row 0 is the home pose (zero increments, zero cumulative)",True,
+run:Analytic,cumulative = cumsum(incremental),True,
+run:Analytic,direction = sign(incremental),True,
+run:Analytic,cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step,True,max 0.500 half-steps
+run:Analytic,waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported,True,IK waypoint-0 deviation from home 0.00 half-steps = 0.000 deg (largest joint)
+run:Analytic,quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960,True,
+run:Analytic,total |steps| equals phase_d_summary.csv,True,7333
+run:Analytic,step-quantised joint angles in *_simulated.csv agree with the cumulative steps,True,
+run:Analytic,checks.json present with the simulation-gate verdict,True,passes=True
+run:DLS_adaptive,A columns exactly as specified,True,
+run:DLS_adaptive,B columns exactly as specified,True,
+run:DLS_adaptive,C columns exactly as specified,True,
+run:DLS_adaptive,"4961 rows, waypoint_index 0..4960",True,
+run:DLS_adaptive,"time strictly increasing and equal in A, B, C and Phase B",True,
+run:DLS_adaptive,dq and ddq equal np.gradient of q (up to CSV rounding),True,max 3.50e-05
+run:DLS_adaptive,desired path identical to the verified Phase B path,True,max 0.0e+00 mm
+run:DLS_adaptive,error = simulated - desired; cartesian_error = hypot(error),True,
+run:DLS_adaptive,"row 0 is the home pose (zero increments, zero cumulative)",True,
+run:DLS_adaptive,cumulative = cumsum(incremental),True,
+run:DLS_adaptive,direction = sign(incremental),True,
+run:DLS_adaptive,cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step,True,max 0.500 half-steps
+run:DLS_adaptive,waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported,True,IK waypoint-0 deviation from home 0.00 half-steps = 0.000 deg (largest joint)
+run:DLS_adaptive,quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960,True,
+run:DLS_adaptive,total |steps| equals phase_d_summary.csv,True,7341
+run:DLS_adaptive,step-quantised joint angles in *_simulated.csv agree with the cumulative steps,True,
+run:DLS_adaptive,checks.json present with the simulation-gate verdict,True,passes=False
+run:NullSpace,A columns exactly as specified,True,
+run:NullSpace,B columns exactly as specified,True,
+run:NullSpace,C columns exactly as specified,True,
+run:NullSpace,"4961 rows, waypoint_index 0..4960",True,
+run:NullSpace,"time strictly increasing and equal in A, B, C and Phase B",True,
+run:NullSpace,dq and ddq equal np.gradient of q (up to CSV rounding),True,max 3.50e-05
+run:NullSpace,desired path identical to the verified Phase B path,True,max 0.0e+00 mm
+run:NullSpace,error = simulated - desired; cartesian_error = hypot(error),True,
+run:NullSpace,"row 0 is the home pose (zero increments, zero cumulative)",True,
+run:NullSpace,cumulative = cumsum(incremental),True,
+run:NullSpace,direction = sign(incremental),True,
+run:NullSpace,cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step,True,max 0.500 half-steps
+run:NullSpace,waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported,True,IK waypoint-0 deviation from home 0.00 half-steps = 0.000 deg (largest joint)
+run:NullSpace,quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960,True,
+run:NullSpace,total |steps| equals phase_d_summary.csv,True,7152
+run:NullSpace,step-quantised joint angles in *_simulated.csv agree with the cumulative steps,True,
+run:NullSpace,checks.json present with the simulation-gate verdict,True,passes=True
+run:Pseudoinverse,A columns exactly as specified,True,
+run:Pseudoinverse,B columns exactly as specified,True,
+run:Pseudoinverse,C columns exactly as specified,True,
+run:Pseudoinverse,"4961 rows, waypoint_index 0..4960",True,
+run:Pseudoinverse,"time strictly increasing and equal in A, B, C and Phase B",True,
+run:Pseudoinverse,dq and ddq equal np.gradient of q (up to CSV rounding),True,max 3.50e-05
+run:Pseudoinverse,desired path identical to the verified Phase B path,True,max 0.0e+00 mm
+run:Pseudoinverse,error = simulated - desired; cartesian_error = hypot(error),True,
+run:Pseudoinverse,"row 0 is the home pose (zero increments, zero cumulative)",True,
+run:Pseudoinverse,cumulative = cumsum(incremental),True,
+run:Pseudoinverse,direction = sign(incremental),True,
+run:Pseudoinverse,cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step,True,max 0.500 half-steps
+run:Pseudoinverse,waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported,True,IK waypoint-0 deviation from home 0.00 half-steps = 0.000 deg (largest joint)
+run:Pseudoinverse,quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960,True,
+run:Pseudoinverse,total |steps| equals phase_d_summary.csv,True,7341
+run:Pseudoinverse,step-quantised joint angles in *_simulated.csv agree with the cumulative steps,True,
+run:Pseudoinverse,checks.json present with the simulation-gate verdict,True,passes=False
+arduino:Analytic,exported,True,
+arduino:Analytic,header interval count = 4960 and arrays have that length,True,
+arduino:Analytic,header step table equals motor_steps_ROBOT.csv increments (rows 1..4960),True,
+arduino:Analytic,header durations equal Phase B time differences within 0.1 ms,True,max 0.0 us
+arduino:Analytic,ROBOT_TOTAL_TIME_US = sum of durations,True,
+arduino:Analytic,ROBOT_FINAL_CUM equals the final cumulative steps,True,
+arduino:Analytic,FNV-1a recomputed independently equals the header constant,True,
+arduino:Analytic,arduino CSV equals the header table,True,
+arduino:Analytic,arduino CSV cumulative_at_end equals cumsum,True,
+arduino:Analytic,sketch file is the exported copy of the source sketch,True,
+arduino:Analytic,no 'physically validated' claim without a negation,True,
+arduino:NullSpace,exported,True,
+arduino:NullSpace,header interval count = 4960 and arrays have that length,True,
+arduino:NullSpace,header step table equals motor_steps_ROBOT.csv increments (rows 1..4960),True,
+arduino:NullSpace,header durations equal Phase B time differences within 0.1 ms,True,max 0.0 us
+arduino:NullSpace,ROBOT_TOTAL_TIME_US = sum of durations,True,
+arduino:NullSpace,ROBOT_FINAL_CUM equals the final cumulative steps,True,
+arduino:NullSpace,FNV-1a recomputed independently equals the header constant,True,
+arduino:NullSpace,arduino CSV equals the header table,True,
+arduino:NullSpace,arduino CSV cumulative_at_end equals cumsum,True,
+arduino:NullSpace,sketch file is the exported copy of the source sketch,True,
+arduino:NullSpace,no 'physically validated' claim without a negation,True,
+arduino:ANN,exported,True,
+arduino:ANN,header interval count = 4960 and arrays have that length,True,
+arduino:ANN,header step table equals motor_steps_ROBOT.csv increments (rows 1..4960),True,
+arduino:ANN,header durations equal Phase B time differences within 0.1 ms,True,max 0.0 us
+arduino:ANN,ROBOT_TOTAL_TIME_US = sum of durations,True,
+arduino:ANN,ROBOT_FINAL_CUM equals the final cumulative steps,True,
+arduino:ANN,FNV-1a recomputed independently equals the header constant,True,
+arduino:ANN,arduino CSV equals the header table,True,
+arduino:ANN,arduino CSV cumulative_at_end equals cumsum,True,
+arduino:ANN,sketch file is the exported copy of the source sketch,True,
+arduino:ANN,no 'physically validated' claim without a negation,True,
+arduino:ANN_FABRIK,exported,True,
+arduino:ANN_FABRIK,header interval count = 4960 and arrays have that length,True,
+arduino:ANN_FABRIK,header step table equals motor_steps_ROBOT.csv increments (rows 1..4960),True,
+arduino:ANN_FABRIK,header durations equal Phase B time differences within 0.1 ms,True,max 0.0 us
+arduino:ANN_FABRIK,ROBOT_TOTAL_TIME_US = sum of durations,True,
+arduino:ANN_FABRIK,ROBOT_FINAL_CUM equals the final cumulative steps,True,
+arduino:ANN_FABRIK,FNV-1a recomputed independently equals the header constant,True,
+arduino:ANN_FABRIK,arduino CSV equals the header table,True,
+arduino:ANN_FABRIK,arduino CSV cumulative_at_end equals cumsum,True,
+arduino:ANN_FABRIK,sketch file is the exported copy of the source sketch,True,
+arduino:ANN_FABRIK,no 'physically validated' claim without a negation,True,
+arduino:DLS_adaptive,NOT exported (fails simulation safety gates),True,
+arduino:Pseudoinverse,NOT exported (fails simulation safety gates),True,
+arduino:host_test,mock-Arduino host test: every scenario verified,True,"16/16 scenarios (mock API, not hardware)"
+phase_c,all six methods present,True,
+phase_c,ANN: five seeds 0..4 plus mean and SD rows,True,"variants: ['seed0', 'seed1', 'seed2', 'seed3', 'seed4', 'mean_over_5_seeds', 'sd_over_5_seeds']"
+phase_c,ANN_FABRIK: five seeds 0..4 plus mean and SD rows,True,"variants: ['seed0', 'seed1', 'seed2', 'seed3', 'seed4', 'mean_over_5_seeds', 'sd_over_5_seeds']"
+phase_c,Phase B reference reproduced (reference_check.csv all match),True,18 rows
+phase_c,ANN: no path leakage (min train/val distance to the ROBOT path >= 1 mm) and the split sizes add up,True,train 201856 + val 50464 + test 63654 + removed-near-path 2295 = 318269
+phase_c,ANN seed 0 model file present,True,
+phase_c,ANN seed 1 model file present,True,
+phase_c,ANN seed 2 model file present,True,
+phase_c,ANN seed 3 model file present,True,
+phase_c,ANN seed 4 model file present,True,
+phase_c,Analytic reproduces the Phase B path to machine precision (<1e-9 mm RMSE),True,3.57e-14
+files,exists: IK_comparison_report.pdf,True,
+files,exists: phase_c/IK_comparison_results.csv,True,
+files,exists: video/ROBOT_MuJoCo_Analytic.mp4,True,
+files,exists: video/ROBOT_pen_trails_comparison.mp4,True,
+files,exists: hardware_experiment/measurement_template.xlsx,True,
+files,exists: hardware_experiment/parameters_to_measure.csv,True,
+files,exists: hardware_experiment/run_log_template.csv,True,
+files,figure exists: C1_workspace_and_ROBOT_path,True,
+files,figure exists: C2_cartesian_error_vs_time,True,
+files,figure exists: C3_joint_angles,True,
+files,figure exists: C4_joint_velocities,True,
+files,figure exists: C5_joint_accelerations,True,
+files,figure exists: D1_desired_vs_simulated_path,True,
+files,figure exists: D2_pen_error_step_model_and_mujoco,True,
+files,figure exists: D3_step_quantisation_error,True,
+files,report PDF opens and has pages,True,15 pages
+files,video decodes: ROBOT_MuJoCo_Analytic.mp4,True,h264 960x720 538 frames 21.5 s
+files,video decodes: ROBOT_pen_trails_comparison.mp4,True,h264 960x720 538 frames 21.5 s
+files,hardware template recalculated by LibreOffice without formula errors,True,

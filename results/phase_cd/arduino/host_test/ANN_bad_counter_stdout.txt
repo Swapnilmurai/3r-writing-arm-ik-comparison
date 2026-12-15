@@ -1,0 +1,6 @@
+ROBOT_stepper_runner (NOT physically validated). Commands: G R X Z S 1+ 1- 2+ 2- 3+ 3-
+table: ANN, intervals 4960
+Put the arm in the HOME pose (-45,-45,-45 deg), then send Z, then G.
+preflight: table OK, intervals 4960, intervals above step-rate limit 0, step-acceleration warnings 1119
+refused: counters are not 0 (send Z in the home pose)
+HOST_TEST_RESULT mode=bad_counter events=0 net=0,0,0 counters=5,0,0 halted=0 pins_low=1

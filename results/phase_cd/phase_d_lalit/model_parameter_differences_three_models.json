@@ -1,0 +1,132 @@
+{
+ "original_model": {
+  "file": "arm3r.xml",
+  "timestep_s": 0.001,
+  "moving_mass_kg_from_link1": 0.172649,
+  "subtree_mass_kg_link1_link2_link3": [
+   0.172649,
+   0.099663,
+   0.03132
+  ],
+  "joint_range_deg": [
+   [
+    -90.0,
+    90.0
+   ],
+   [
+    -125.0,
+    125.0
+   ],
+   [
+    -90.0,
+    90.0
+   ]
+  ],
+  "joint_damping_N_m_s_rad": [
+   0.05,
+   0.05,
+   0.05
+  ],
+  "joint_armature_kg_m2": [
+   0.001,
+   0.001,
+   0.001
+  ],
+  "actuator_kp_N_m_rad": [
+   5.0,
+   5.0,
+   5.0
+  ],
+  "actuator_force_limit_N_m": null,
+  "n_mesh_triangles": 18738,
+  "dofs": 3
+ },
+ "ik3r_model": {
+  "file": "arm3r_ik3r.xml",
+  "timestep_s": 0.001,
+  "moving_mass_kg_from_link1": 0.13962029999999997,
+  "subtree_mass_kg_link1_link2_link3": [
+   0.13962029999999997,
+   0.08244359999999999,
+   0.0282895
+  ],
+  "joint_range_deg": [
+   [
+    -90.0,
+    90.0
+   ],
+   [
+    -125.0,
+    125.0
+   ],
+   [
+    -90.0,
+    90.0
+   ]
+  ],
+  "joint_damping_N_m_s_rad": [
+   2.0,
+   2.0,
+   2.0
+  ],
+  "joint_armature_kg_m2": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "actuator_kp_N_m_rad": [
+   300.0,
+   300.0,
+   300.0
+  ],
+  "actuator_force_limit_N_m": null,
+  "n_mesh_triangles": 152618,
+  "dofs": 3
+ },
+ "lalit_model": {
+  "file": "arm3r_lalit.xml",
+  "timestep_s": 0.001,
+  "moving_mass_kg_from_link1": 0.19013699999999997,
+  "subtree_mass_kg_link1_link2_link3": [
+   0.19013699999999997,
+   0.11785199999999998,
+   0.05036399999999999
+  ],
+  "joint_range_deg": [
+   [
+    -90.0,
+    90.0
+   ],
+   [
+    -125.0,
+    125.0
+   ],
+   [
+    -90.0,
+    90.0
+   ]
+  ],
+  "joint_damping_N_m_s_rad": [
+   0.002,
+   0.0015,
+   0.001
+  ],
+  "joint_armature_kg_m2": [
+   2e-05,
+   2e-05,
+   1e-05
+  ],
+  "actuator_kp_N_m_rad": [
+   0.7,
+   0.5,
+   0.3
+  ],
+  "actuator_force_limit_N_m": [
+   0.0343,
+   0.0343,
+   0.0343
+  ],
+  "n_mesh_triangles": 0,
+  "dofs": 4
+ }
+}

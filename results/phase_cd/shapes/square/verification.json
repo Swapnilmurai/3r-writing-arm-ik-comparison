@@ -1,0 +1,66 @@
+{
+  "verification": {
+    "shape": "square",
+    "centre_mm": [
+      -60.0,
+      120.0
+    ],
+    "radius_mm": null,
+    "side_mm": 20.0,
+    "waypoints": 1557,
+    "approach_waypoints": 1057,
+    "shape_start_index": 1056,
+    "shape_start_time_s": 17.086400858393155,
+    "duration_s": 25.887380552249176,
+    "shape_duration_s": 8.800979693856021,
+    "approach_length_mm": 168.8615378892473,
+    "shape_length_mm": 80.0,
+    "corners_with_stop": 4,
+    "max_cartesian_error_mm": 1.0658141036401503e-13,
+    "min_sigma2_mm_per_rad": 71.82709570124993,
+    "min_joint_limit_margin_to_physical_deg": 14.076996459653833,
+    "min_boundary_margin_mm": 24.19417382415923,
+    "min_Y_mm": 44.19417382415923,
+    "max_joint_speed_deg_s": [
+      6.119,
+      9.011,
+      6.454
+    ],
+    "max_joint_accel_deg_s2": [
+      30.94,
+      45.93,
+      35.15
+    ],
+    "branch_switches": 0,
+    "elbow_branch_used": [
+      -1
+    ],
+    "phi3_range_deg": [
+      -135.0,
+      -120.60982211350172
+    ],
+    "joint_limit_violations_planning": 0,
+    "evidence_class": "computational (planner output; not simulated, not measured)"
+  },
+  "ik_info": {
+    "cost_pass1": 3.0901032427077784,
+    "cost_pass2": 2.54182603921687,
+    "states_pass1": 360,
+    "states_pass2": 61,
+    "feasible_fraction_pass1": 0.11324306001569971,
+    "branch_switches": 0,
+    "pass2_iterations": 3,
+    "pass2_cost_history": [
+      2.751119,
+      2.550489,
+      2.541826
+    ],
+    "smoothing_mm_used": 4.0,
+    "joint_motion_rad": 2.5414299906584645,
+    "max_second_difference_deg_before_after": [
+      0.11611,
+      0.13749
+    ],
+    "points_at_window_edge_final": 0
+  }
+}

@@ -1,0 +1,25 @@
+task,plan,speed_factor,duration_uniform_s,rate_gate_ok_uniform,accel_gate_ok_uniform,duration_retimed_s,extra_time_pct,segments_slowed,retime_iterations,retime_converged,rate_gate_ok_retimed,accel_gate_ok_retimed,both_ok_retimed,peak_accel_retimed_hz_s
+circle,planner phi3,1.5,19.5828,True,True,19.5828,0.0,0,0,True,True,True,True,1104.7757776255419
+circle,planner phi3,2.0,14.6871,True,False,14.713228196750263,0.1778989504412909,24,1,True,True,True,True,1477.5000000000007
+circle,planner phi3,2.5,11.74968,True,False,11.861070779455378,0.9480324524189454,89,1,True,True,True,True,1477.5000000000011
+circle,planner phi3,3.0,9.7914,False,False,10.041774534441203,2.5570861617460583,114,2,True,False,True,False,1477.500000000212
+circle,execution-aware phi3,1.5,19.5828,True,True,19.5828,0.0,0,0,True,True,True,True,580.0731813326685
+circle,execution-aware phi3,2.0,14.6871,True,True,14.6871,0.0,0,0,True,True,True,True,1031.2412112580616
+circle,execution-aware phi3,2.5,11.74968,True,False,11.753270244263808,0.030556102496470672,24,1,True,True,True,True,1477.5000000000118
+circle,execution-aware phi3,3.0,9.7914,False,False,9.873290396482393,0.8363502306349746,94,1,True,False,True,False,1477.500000002668
+square,planner phi3,1.5,17.258266666666668,True,True,17.258266666666668,0.0,0,0,True,True,True,True,1201.1536908515077
+square,planner phi3,2.0,12.9437,True,False,12.993061668769528,0.38135671229655443,61,1,True,True,True,True,1477.499999999999
+square,planner phi3,2.5,10.35496,True,False,10.624291105732647,2.600986442561304,229,1,True,True,True,True,1477.500000000143
+square,planner phi3,3.0,8.629133333333334,False,False,9.220774674005892,6.856324010977044,254,2,True,False,True,False,1477.5000000001423
+square,execution-aware phi3,1.5,17.258266666666668,True,True,17.258266666666668,0.0,0,0,True,True,True,True,580.0931440797511
+square,execution-aware phi3,2.0,12.9437,True,True,12.9437,0.0,0,0,True,True,True,True,1031.276700586208
+square,execution-aware phi3,2.5,10.35496,True,False,10.361763408233282,0.06570192674120179,24,1,True,True,True,True,1477.500000000011
+square,execution-aware phi3,3.0,8.629133333333334,False,False,8.843476599527195,2.4839489426577543,236,1,True,False,True,False,1477.5000000008545
+ROBOT,planner phi3,1.5,54.43853333333333,True,True,54.43853333333333,0.0,0,0,True,True,True,True,847.2991501352022
+ROBOT,planner phi3,2.0,40.8289,True,False,40.83045692842718,0.0038132999595541506,20,1,True,True,True,True,1477.5000000000005
+ROBOT,planner phi3,2.5,32.66312,True,False,33.04062597931094,1.1557560309944037,417,1,True,True,True,True,1477.5000000003042
+ROBOT,planner phi3,3.0,27.219266666666666,False,False,28.17826696697507,3.5232407693144063,570,1,True,False,True,False,1477.5000000003845
+ROBOT,execution-aware phi3,1.5,54.43853333333333,True,True,54.43853333333333,0.0,0,0,True,True,True,True,620.6268957734351
+ROBOT,execution-aware phi3,2.0,40.8289,True,True,40.8289,0.0,0,0,True,True,True,True,1103.3367035913766
+ROBOT,execution-aware phi3,2.5,32.66312,True,False,32.68897881443586,0.07916823143614415,111,1,True,True,True,True,1477.5
+ROBOT,execution-aware phi3,3.0,27.219266666666666,False,False,27.726418808579606,1.8632101596403716,566,1,True,False,True,False,1477.5000000024481

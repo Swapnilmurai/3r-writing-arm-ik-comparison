@@ -1,0 +1,73 @@
+{
+  "settings": {
+    "acc_target_hz_s": 200.0,
+    "rate_target_hz": 0.0,
+    "margin_floor_deg": 0.0,
+    "margin_slack_deg": 0.5,
+    "sigma_floor_frac": 0.9,
+    "max_dev_deg": 30.0,
+    "w_acc": 0.04,
+    "w_rate": 0.2,
+    "w_margin": 3.0,
+    "w_sigma": 0.2,
+    "w_acc_l2": 0.0025,
+    "w_travel": 0.04,
+    "w_rev": 0.0,
+    "w_stay": 0.0,
+    "max_nfev": 300
+  },
+  "speed_factors_mujoco": [
+    1.0,
+    1.5,
+    2.0,
+    2.5
+  ],
+  "optimiser_info": {
+    "circle": {
+      "cost0": 420.1490622078472,
+      "cost": 20.73499141716541,
+      "nfev": 300,
+      "status": 0,
+      "A_target": 200.0,
+      "R_target": 93.61095933223193,
+      "margin_floor_deg": 13.653628583874568,
+      "sigma_floor": 64.64435513629613,
+      "max_dev_deg": 0.4902062037874939,
+      "seconds": 17.0
+    },
+    "square": {
+      "cost0": 778.2440274283174,
+      "cost": 38.58926173507158,
+      "nfev": 300,
+      "status": 0,
+      "A_target": 200.0,
+      "R_target": 103.14365378501907,
+      "margin_floor_deg": 13.577037112634157,
+      "sigma_floor": 64.64435513629613,
+      "max_dev_deg": 0.43761312665837754,
+      "seconds": 21.5
+    },
+    "ROBOT": {
+      "cost0": 660.0245847877522,
+      "cost": 152.97209696229038,
+      "nfev": 300,
+      "status": 0,
+      "A_target": 200.0,
+      "R_target": 84.36529831749709,
+      "margin_floor_deg": 6.664765762268171,
+      "sigma_floor": 64.64435513629613,
+      "max_dev_deg": 0.4401452084968316,
+      "seconds": 55.6
+    }
+  },
+  "assumed": {
+    "max_step_rate_hz": 341.33,
+    "max_step_accel_hz_s": 1500.0,
+    "backlash_sensitivity_deg": [
+      0.25,
+      0.5,
+      1.0
+    ]
+  },
+  "evidence_class": "computational / simulated; limits are ASSUMED, nothing measured"
+}

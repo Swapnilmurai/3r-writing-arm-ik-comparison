@@ -1,0 +1,50 @@
+{
+ "basis": "templates only; no measured values",
+ "trace_every_waypoints": 100,
+ "points_per_method": 68,
+ "methods": {
+  "Analytic": {
+   "run": "Analytic",
+   "points": 68,
+   "rows_in_sheet": [
+    11,
+    78
+   ]
+  },
+  "NullSpace": {
+   "run": "NullSpace",
+   "points": 68,
+   "rows_in_sheet": [
+    11,
+    78
+   ]
+  },
+  "ANN": {
+   "run": "ANN_seed4",
+   "points": 68,
+   "rows_in_sheet": [
+    11,
+    78
+   ]
+  },
+  "ANN_FABRIK": {
+   "run": "ANN_FABRIK_seed4",
+   "points": 68,
+   "rows_in_sheet": [
+    11,
+    78
+   ]
+  }
+ },
+ "n_parameters": 33,
+ "libreoffice_recalc_errors": [],
+ "sheets": [
+  "README",
+  "Parameters_to_measure",
+  "Run_log",
+  "Cmp_Analytic",
+  "Cmp_NullSpace",
+  "Cmp_ANN",
+  "Cmp_ANN_FABRIK"
+ ]
+}

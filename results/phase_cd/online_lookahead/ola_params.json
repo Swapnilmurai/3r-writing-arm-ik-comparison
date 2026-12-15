@@ -1,0 +1,16 @@
+{
+  "default": {
+    "horizon": 60,
+    "smooth_T": 10.0
+  },
+  "params": {
+    "horizon": 60,
+    "grid_deg": 0.1,
+    "rate_deg": 0.4,
+    "tau": 40.0,
+    "margin_ref_deg": 10.0,
+    "margin_tol_deg": 0.5,
+    "smooth_T": 10.0
+  },
+  "note": "SIMULATED / computational; OLA uses a preview of the next H path points; planner time of the offline plan is NOT part of Analytic's time"
+}

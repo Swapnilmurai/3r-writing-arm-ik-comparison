@@ -1,0 +1,46 @@
+{
+  "reference_check_all_ok": true,
+  "python": "3.13.18",
+  "n_waypoints": 4961,
+  "methods": [
+    "Analytic",
+    "DLS_adaptive",
+    "Pseudoinverse",
+    "NullSpace",
+    "ANN",
+    "ANN_FABRIK"
+  ],
+  "ann_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "conditions": {
+    "branch": -1,
+    "tol_pos_mm": 0.001,
+    "max_iterations": 250,
+    "practical_tolerance_mm": 0.5,
+    "start": "home (-45,-45,-45) deg",
+    "operating_limits_deg": [
+      [
+        -90.0,
+        -125.00000000000001,
+        -90.0
+      ],
+      [
+        90.0,
+        125.00000000000001,
+        90.0
+      ]
+    ],
+    "m_y_mm": 20.0,
+    "link_lengths_mm": [
+      120.0,
+      100.0,
+      57.5
+    ],
+    "timing": "per-waypoint calls, one process, 5 repeats after one warm-up"
+  }
+}

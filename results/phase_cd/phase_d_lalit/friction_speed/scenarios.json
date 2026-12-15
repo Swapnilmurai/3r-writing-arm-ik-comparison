@@ -1,0 +1,64 @@
+{
+  "status": "ASSUMED sensitivity values, not measured; SIMULATED (MuJoCo record model 'lalit', capsule proxies)",
+  "pen_normal_force_N_default": 0.1,
+  "pen_mu_sweep": [
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.4,
+    0.6
+  ],
+  "pen_normal_force_sweep_N": [
+    0.05,
+    0.1,
+    0.2,
+    0.3
+  ],
+  "joint_dry_friction_sweep_mNm": [
+    0.0,
+    0.5,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "speed_factors": [
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    4.0,
+    5.0
+  ],
+  "pen_speed_nominal_mm_s": 10.0,
+  "scenarios": {
+    "none": {},
+    "low": {
+      "pen_mu": 0.1,
+      "pen_normal_N": 0.1,
+      "joint_frictionloss_mNm": 0.5
+    },
+    "moderate": {
+      "pen_mu": 0.4,
+      "pen_normal_N": 0.1,
+      "joint_frictionloss_mNm": 2.0
+    }
+  },
+  "scenario_speed_factors": [
+    0.5,
+    1.0,
+    2.0,
+    3.0,
+    4.0
+  ],
+  "methods": {
+    "Analytic": "Analytic",
+    "NullSpace": "NullSpace",
+    "ANN": "ANN_seed4",
+    "ANN_FABRIK": "ANN_FABRIK_seed4"
+  },
+  "median_ann_seed": 4,
+  "friction_implementation": "joint dof_frictionloss (dry friction torque limit per joint); pen_contact sphere vs desk plane at z=0 with Coulomb sliding friction coefficient mu (both geoms set to mu); pen_lift slide allowed 4 mm below its baseline limit; pen_servo control set so that servo force + pen weight = F_N; 0.5 s settling before t = 0",
+  "speed_implementation": "uniform re-timing t' = t / s of the Phase B trajectory; step events, gates and MuJoCo run use the scaled time stamps; 1 ms timestep (dt check included)"
+}

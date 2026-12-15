@@ -1,0 +1,137 @@
+{
+ "n_drawn": 400000,
+ "n_kept_Y_ge_my": 318269,
+ "n_total": 318269,
+ "n_test": 63654,
+ "n_train": 201856,
+ "n_val": 50464,
+ "n_removed_near_path": 2295,
+ "min_train_distance_to_path_mm": 1.000082501717487,
+ "min_val_distance_to_path_mm": 1.004774354983617,
+ "data_seed": 20261129,
+ "split_seed": 42,
+ "hyperparameters": {
+  "inputs": [
+   "X_mm",
+   "Y_mm",
+   "phi3_deg"
+  ],
+  "outputs": [
+   "q1_deg",
+   "q2_deg",
+   "q3_deg"
+  ],
+  "hidden": [
+   100,
+   100
+  ],
+  "optimizer": "adam",
+  "learning_rate": 0.001,
+  "epochs": 150,
+  "batch_size": 1024,
+  "kernel_init": "glorot_uniform",
+  "scaler": "minmax",
+  "test_fraction": 0.2,
+  "val_fraction": 0.2,
+  "split_seed": 42,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "n_samples": 400000,
+  "q2_range_deg": [
+   -120.0,
+   0.0
+  ],
+  "q1_q3_margin_deg": 5.0,
+  "path_exclusion_mm": 1.0
+ },
+ "framework": "NumPy float32 re-implementation 
+    seed 0 epoch   1/150  loss 3.870e-02  val 1.111e-02  (0 s)
+    seed 0 epoch  11/150  loss 5.783e-04  val 5.683e-04  (4 s)
+    seed 0 epoch  21/150  loss 3.356e-04  val 7.440e-04  (8 s)
+    seed 0 epoch  31/150  loss 2.099e-04  val 1.888e-04  (12 s)
+    seed 0 epoch  41/150  loss 1.636e-04  val 3.350e-04  (16 s)
+    seed 0 epoch  51/150  loss 1.399e-04  val 1.397e-04  (19 s)
+    seed 0 epoch  61/150  loss 1.233e-04  val 2.235e-04  (23 s)
+    seed 0 epoch  71/150  loss 1.201e-04  val 3.438e-04  (27 s)
+    seed 0 epoch  81/150  loss 1.098e-04  val 8.904e-05  (32 s)
+    seed 0 epoch  91/150  loss 1.116e-04  val 8.900e-05  (36 s)
+    seed 0 epoch 101/150  loss 9.646e-05  val 7.734e-05  (41 s)
+    seed 0 epoch 111/150  loss 1.003e-04  val 1.374e-04  (45 s)
+    seed 0 epoch 121/150  loss 1.261e-04  val 7.602e-05  (49 s)
+    seed 0 epoch 131/150  loss 8.349e-05  val 1.071e-04  (53 s)
+    seed 0 epoch 141/150  loss 1.098e-04  val 1.816e-04  (57 s)
+    seed 0 epoch 150/150  loss 8.199e-05  val 1.433e-04  (60 s)
+{"test_n": 63654, "test_pos_err_mean_mm": 1.5030881411685189, "test_pos_err_rmse_mm": 1.73580248649357, "test_pos_err_max_mm": 10.397498522081406, "test_joint_rmse_deg": [1.189885120125465, 2.213488439475721, 1.1548229787081574], "test_phi3_err_rmse_deg": 0.4792910561984688, "train_seconds": 59.85662341117859, "final_train_mse_scaled": 8.198571360749609e-05, "final_val_mse_scaled": 0.0001433245197404176}
+    seed 1 epoch   1/150  loss 3.602e-02  val 1.113e-02  (0 s)
+    seed 1 epoch  11/150  loss 4.327e-04  val 4.014e-04  (4 s)
+    seed 1 epoch  21/150  loss 2.464e-04  val 4.507e-04  (8 s)
+    seed 1 epoch  31/150  loss 1.775e-04  val 1.698e-04  (11 s)
+    seed 1 epoch  41/150  loss 1.794e-04  val 1.421e-04  (15 s)
+    seed 1 epoch  51/150  loss 1.389e-04  val 1.660e-04  (19 s)
+    seed 1 epoch  61/150  loss 1.208e-04  val 1.454e-04  (23 s)
+    seed 1 epoch  71/150  loss 1.154e-04  val 1.119e-04  (27 s)
+    seed 1 epoch  81/150  loss 1.059e-04  val 1.033e-04  (31 s)
+    seed 1 epoch  91/150  loss 9.350e-05  val 1.162e-04  (35 s)
+    seed 1 epoch 101/150  loss 8.895e-05  val 8.137e-05  (39 s)
+    seed 1 epoch 111/150  loss 9.118e-05  val 1.309e-04  (43 s)
+    seed 1 epoch 121/150  loss 7.757e-05  val 7.503e-05  (46 s)
+    seed 1 epoch 131/150  loss 9.062e-05  val 8.413e-05  (50 s)
+    seed 1 epoch 141/150  loss 7.905e-05  val 6.783e-05  (54 s)
+    seed 1 epoch 150/150  loss 8.057e-05  val 8.564e-05  (56 s)
+{"test_n": 63654, "test_pos_err_mean_mm": 1.402350213601235, "test_pos_err_rmse_mm": 1.647166449948344, "test_pos_err_max_mm": 15.835631735142904, "test_joint_rmse_deg": [0.8650968402239536, 1.6242124279950385, 1.1200620206878038], "test_phi3_err_rmse_deg": 0.3378674555667706, "train_seconds": 56.49336814880371, "final_train_mse_scaled": 8.057353213409077e-05, "final_val_mse_scaled": 8.563666779082268e-05}
+    seed 2 epoch   1/150  loss 4.254e-02  val 9.648e-03  (0 s)
+    seed 2 epoch  11/150  loss 4.273e-04  val 4.579e-04  (4 s)
+    seed 2 epoch  21/150  loss 2.044e-04  val 2.065e-04  (7 s)
+    seed 2 epoch  31/150  loss 1.565e-04  val 1.472e-04  (12 s)
+    seed 2 epoch  41/150  loss 1.365e-04  val 1.127e-04  (16 s)
+    seed 2 epoch  51/150  loss 1.102e-04  val 1.037e-04  (20 s)
+    seed 2 epoch  61/150  loss 1.026e-04  val 1.638e-04  (24 s)
+    seed 2 epoch  71/150  loss 8.602e-05  val 1.110e-04  (28 s)
+    seed 2 epoch  81/150  loss 9.134e-05  val 1.132e-04  (32 s)
+    seed 2 epoch  91/150  loss 8.095e-05  val 1.152e-04  (36 s)
+    seed 2 epoch 101/150  loss 7.909e-05  val 7.577e-05  (39 s)
+    seed 2 epoch 111/150  loss 8.374e-05  val 9.160e-05  (43 s)
+    seed 2 epoch 121/150  loss 8.933e-05  val 8.835e-05  (47 s)
+    seed 2 epoch 131/150  loss 8.072e-05  val 1.131e-04  (51 s)
+    seed 2 epoch 141/150  loss 7.396e-05  val 6.997e-05  (54 s)
+    seed 2 epoch 150/150  loss 7.316e-05  val 7.185e-05  (58 s)
+{"test_n": 63654, "test_pos_err_mean_mm": 1.9379772460218445, "test_pos_err_rmse_mm": 2.1740530680585737, "test_pos_err_max_mm": 9.41975770199916, "test_joint_rmse_deg": [0.7527306969520999, 1.5367807197762293, 0.8496609682952937], "test_phi3_err_rmse_deg": 0.8032548402985443, "train_seconds": 57.90247392654419, "final_train_mse_scaled": 7.315751376149753e-05, "final_val_mse_scaled": 7.185122376540676e-05}
+    seed 3 epoch   1/150  loss 3.678e-02  val 9.617e-03  (0 s)
+    seed 3 epoch  11/150  loss 3.839e-04  val 3.392e-04  (4 s)
+    seed 3 epoch  21/150  loss 1.922e-04  val 2.135e-04  (8 s)
+    seed 3 epoch  31/150  loss 1.443e-04  val 1.589e-04  (12 s)
+    seed 3 epoch  41/150  loss 1.076e-04  val 1.081e-04  (15 s)
+    seed 3 epoch  51/150  loss 1.040e-04  val 8.565e-05  (19 s)
+    seed 3 epoch  61/150  loss 9.794e-05  val 3.866e-04  (23 s)
+    seed 3 epoch  71/150  loss 9.534e-05  val 1.157e-04  (26 s)
+    seed 3 epoch  81/150  loss 9.999e-05  val 2.015e-04  (30 s)
+    seed 3 epoch  91/150  loss 9.384e-05  val 1.491e-04  (34 s)
+    seed 3 epoch 101/150  loss 8.940e-05  val 6.815e-05  (38 s)
+    seed 3 epoch 111/150  loss 7.471e-05  val 6.749e-05  (42 s)
+    seed 3 epoch 121/150  loss 8.954e-05  val 8.341e-05  (45 s)
+    seed 3 epoch 131/150  loss 8.800e-05  val 7.144e-05  (49 s)
+    seed 3 epoch 141/150  loss 8.331e-05  val 6.661e-05  (53 s)
+    seed 3 epoch 150/150  loss 6.953e-05  val 8.629e-05  (56 s)
+{"test_n": 63654, "test_pos_err_mean_mm": 1.3365871561542144, "test_pos_err_rmse_mm": 1.5542196655094724, "test_pos_err_max_mm": 8.576299509621867, "test_joint_rmse_deg": [0.8994989403786798, 1.696884796158379, 1.0200494896662582], "test_phi3_err_rmse_deg": 0.34091007218552694, "train_seconds": 56.210524797439575, "final_train_mse_scaled": 6.952967011652425e-05, "final_val_mse_scaled": 8.628905925434083e-05}
+    seed 4 epoch   1/150  loss 3.516e-02  val 1.141e-02  (0 s)
+    seed 4 epoch  11/150  loss 4.637e-04  val 4.546e-04  (4 s)
+    seed 4 epoch  21/150  loss 2.461e-04  val 2.392e-04  (8 s)
+    seed 4 epoch  31/150  loss 1.881e-04  val 1.516e-04  (12 s)
+    seed 4 epoch  41/150  loss 1.436e-04  val 1.226e-04  (16 s)
+    seed 4 epoch  51/150  loss 1.249e-04  val 1.457e-04  (19 s)
+    seed 4 epoch  61/150  loss 1.042e-04  val 9.211e-05  (23 s)
+    seed 4 epoch  71/150  loss 9.840e-05  val 3.049e-04  (27 s)
+    seed 4 epoch  81/150  loss 9.176e-05  val 7.916e-05  (31 s)
+    seed 4 epoch  91/150  loss 9.335e-05  val 7.993e-05  (35 s)
+    seed 4 epoch 101/150  loss 8.209e-05  val 9.719e-05  (38 s)
+    seed 4 epoch 111/150  loss 9.205e-05  val 7.742e-05  (42 s)
+    seed 4 epoch 121/150  loss 7.952e-05  val 8.048e-05  (46 s)
+    seed 4 epoch 131/150  loss 7.744e-05  val 6.221e-05  (49 s)
+    seed 4 epoch 141/150  loss 7.214e-05  val 5.771e-05  (52 s)
+    seed 4 epoch 150/150  loss 7.319e-05  val 6.559e-05  (55 s)
+{"test_n": 63654, "test_pos_err_mean_mm": 1.3808656601503728, "test_pos_err_rmse_mm": 1.6124410307533728, "test_pos_err_max_mm": 12.222880768224185, "test_joint_rmse_deg": [0.7575774548538127, 1.4342152822950107, 0.9816803108620593], "test_phi3_err_rmse_deg": 0.36194114810229217, "train_seconds": 55.043485164642334, "final_train_mse_scaled": 7.319115931897916e-05, "final_val_mse_scaled": 6.559121538884938e-05}

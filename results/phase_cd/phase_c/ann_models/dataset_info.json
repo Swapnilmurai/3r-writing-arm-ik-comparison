@@ -1,0 +1,53 @@
+{
+  "n_drawn": 400000,
+  "n_kept_Y_ge_my": 318269,
+  "n_total": 318269,
+  "n_test": 63654,
+  "n_train": 201856,
+  "n_val": 50464,
+  "n_removed_near_path": 2295,
+  "min_train_distance_to_path_mm": 1.000082501717487,
+  "min_val_distance_to_path_mm": 1.004774354983617,
+  "data_seed": 20261129,
+  "split_seed": 42,
+  "hyperparameters": {
+    "inputs": [
+      "X_mm",
+      "Y_mm",
+      "phi3_deg"
+    ],
+    "outputs": [
+      "q1_deg",
+      "q2_deg",
+      "q3_deg"
+    ],
+    "hidden": [
+      100,
+      100
+    ],
+    "optimizer": "adam",
+    "learning_rate": 0.001,
+    "epochs": 150,
+    "batch_size": 1024,
+    "kernel_init": "glorot_uniform",
+    "scaler": "minmax",
+    "test_fraction": 0.2,
+    "val_fraction": 0.2,
+    "split_seed": 42,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_samples": 400000,
+    "q2_range_deg": [
+      -120.0,
+      0.0
+    ],
+    "q1_q3_margin_deg": 5.0,
+    "path_exclusion_mm": 1.0
+  },
+  "framework": "NumPy float32 re-implementation (TensorFlow/Keras not installed)"
+}

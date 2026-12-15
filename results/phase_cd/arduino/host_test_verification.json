@@ -1,0 +1,154 @@
+[
+ {
+  "method": "Analytic",
+  "mode": "run",
+  "events": 7333,
+  "step_count_match": true,
+  "direction_match": true,
+  "unique_timestamps": true,
+  "mock_lateness_us_max": 2.0,
+  "mock_lateness_us_p99": 2.0,
+  "cumulative_counters_match_every_interval": true,
+  "PASS": true
+ },
+ {
+  "method": "Analytic",
+  "mode": "run_back",
+  "events": 7333,
+  "step_count_match": true,
+  "direction_match": true,
+  "unique_timestamps": true,
+  "mock_lateness_us_max": 2.0,
+  "mock_lateness_us_p99": 2.0,
+  "cumulative_counters_match_every_interval": true,
+  "PASS": true
+ },
+ {
+  "method": "Analytic",
+  "mode": "estop",
+  "events": 2898,
+  "last_event_us": 29984051,
+  "events_after_estop": 0,
+  "PASS": true
+ },
+ {
+  "method": "Analytic",
+  "mode": "bad_counter",
+  "events": 0,
+  "PASS": true
+ },
+ {
+  "method": "NullSpace",
+  "mode": "run",
+  "events": 7152,
+  "step_count_match": true,
+  "direction_match": true,
+  "unique_timestamps": true,
+  "mock_lateness_us_max": 2.0,
+  "mock_lateness_us_p99": 2.0,
+  "cumulative_counters_match_every_interval": true,
+  "PASS": true
+ },
+ {
+  "method": "NullSpace",
+  "mode": "run_back",
+  "events": 7152,
+  "step_count_match": true,
+  "direction_match": true,
+  "unique_timestamps": true,
+  "mock_lateness_us_max": 2.0,
+  "mock_lateness_us_p99": 2.0,
+  "cumulative_counters_match_every_interval": true,
+  "PASS": true
+ },
+ {
+  "method": "NullSpace",
+  "mode": "estop",
+  "events": 2837,
+  "last_event_us": 29984051,
+  "events_after_estop": 0,
+  "PASS": true
+ },
+ {
+  "method": "NullSpace",
+  "mode": "bad_counter",
+  "events": 0,
+  "PASS": true
+ },
+ {
+  "method": "ANN",
+  "mode": "run",
+  "events": 7425,
+  "step_count_match": true,
+  "direction_match": true,
+  "unique_timestamps": true,
+  "mock_lateness_us_max": 2.6666666666715173,
+  "mock_lateness_us_p99": 2.6666666666715173,
+  "cumulative_counters_match_every_interval": true,
+  "PASS": true
+ },
+ {
+  "method": "ANN",
+  "mode": "run_back",
+  "events": 7425,
+  "step_count_match": true,
+  "direction_match": true,
+  "unique_timestamps": true,
+  "mock_lateness_us_max": 2.6666666716337204,
+  "mock_lateness_us_p99": 2.6666666716337204,
+  "cumulative_counters_match_every_interval": true,
+  "PASS": true
+ },
+ {
+  "method": "ANN",
+  "mode": "estop",
+  "events": 2921,
+  "last_event_us": 29984051,
+  "events_after_estop": 0,
+  "PASS": true
+ },
+ {
+  "method": "ANN",
+  "mode": "bad_counter",
+  "events": 0,
+  "PASS": true
+ },
+ {
+  "method": "ANN_FABRIK",
+  "mode": "run",
+  "events": 7333,
+  "step_count_match": true,
+  "direction_match": true,
+  "unique_timestamps": true,
+  "mock_lateness_us_max": 2.0,
+  "mock_lateness_us_p99": 2.0,
+  "cumulative_counters_match_every_interval": true,
+  "PASS": true
+ },
+ {
+  "method": "ANN_FABRIK",
+  "mode": "run_back",
+  "events": 7333,
+  "step_count_match": true,
+  "direction_match": true,
+  "unique_timestamps": true,
+  "mock_lateness_us_max": 2.0,
+  "mock_lateness_us_p99": 2.0,
+  "cumulative_counters_match_every_interval": true,
+  "PASS": true
+ },
+ {
+  "method": "ANN_FABRIK",
+  "mode": "estop",
+  "events": 2898,
+  "last_event_us": 29984051,
+  "events_after_estop": 0,
+  "PASS": true
+ },
+ {
+  "method": "ANN_FABRIK",
+  "mode": "bad_counter",
+  "events": 0,
+  "PASS": true
+ }
+]

@@ -1,0 +1,82 @@
+{
+ "original_model": {
+  "mass_base_kg": 0.072986,
+  "mass_link_kg": [
+   0.072986,
+   0.068343,
+   0.03132
+  ],
+  "link_z_offset_mm": [
+   43.0,
+   8.0,
+   8.0
+  ],
+  "joint_range_deg": [
+   [
+    -90.0,
+    90.0
+   ],
+   [
+    -125.0,
+    125.0
+   ],
+   [
+    -90.0,
+    90.0
+   ]
+  ],
+  "joint_damping": [
+   0.05,
+   0.05,
+   0.05
+  ],
+  "joint_armature": [
+   0.001,
+   0.001,
+   0.001
+  ],
+  "n_mesh": 11,
+  "n_mesh_triangles": 18738,
+  "timestep_s": 0.001
+ },
+ "ik3r_model": {
+  "mass_base_kg": 0.111601,
+  "mass_link_kg": [
+   0.0571767,
+   0.0541541,
+   0.0282895
+  ],
+  "link_z_offset_mm": [
+   41.0,
+   9.0,
+   9.0
+  ],
+  "joint_range_deg": [
+   [
+    -90.0,
+    90.0
+   ],
+   [
+    -125.0,
+    125.0
+   ],
+   [
+    -90.0,
+    90.0
+   ]
+  ],
+  "joint_damping": [
+   2.0,
+   2.0,
+   2.0
+  ],
+  "joint_armature": [
+   0.01,
+   0.01,
+   0.01
+  ],
+  "n_mesh": 7,
+  "n_mesh_triangles": 152618,
+  "timestep_s": 0.001
+ }
+}

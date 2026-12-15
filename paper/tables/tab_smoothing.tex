@@ -1,0 +1,16 @@
+\begin{table}
+\tbl{Effect of trajectory smoothing on the six methods in the record model (simulated; free air; assumed servo values). Smoothing is a zero-phase Gaussian filter of the joint trajectory ($\sigma = 5$ waypoints, 82\,ms at the mean waypoint interval of 16.5\,ms), fixed before the runs. Ranges are over five seeds.}
+{\small\begin{tabular}{lcccccc} \toprule
+ & \multicolumn{2}{c}{Gates passed} & \multicolumn{2}{c}{Peak step accel.\ (Hz/s)} & \multicolumn{2}{c}{Pen RMS error (mm)} \\ \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Method & Raw & Smoothed & Raw & Smoothed & Raw & Smoothed \\ \midrule
+Analytic & 1 of 1 & 1 of 1 & 377 & 466 & 0.24 & 0.24 \\
+DLS, adaptive damping & 0 of 1 & 0 of 1 & 386 & 468 & 13.74 & 13.74 \\
+Pseudoinverse & 0 of 1 & 0 of 1 & 386 & 468 & 13.74 & 13.74 \\
+Null-space & 1 of 1 & 1 of 1 & 325 & 476 & 0.27 & 0.26 \\
+ANN (5 seeds) & 3 of 5 & 5 of 5 & 1,007--2,600 & 457--526 & 1.58--2.31 & 1.57--2.31 \\
+ANN+FABRIK (5 seeds) & 5 of 5 & 5 of 5 & 376--379 & 466 & 0.24 & 0.24 \\
+\bottomrule
+\end{tabular}}
+\tabnote{The step-acceleration limit (1,500\,Hz/s) is assumed. DLS and the pseudoinverse fail on joint and planning limits in both conditions.}
+\label{tab:smoothing}
+\end{table}

@@ -1,0 +1,1 @@
+run_id,date,operator,ik_method,command_file,table_fnv1a,intervals,TIME_SCALE,pen_type,paper,supply_voltage_V,homing_done_by,result (completed / E-stop / timing fault / other),end_counters_printed,end_counters_expected,max_lateness_us,steps_later_than_2ms,"skipped_steps_observed (Y/N, how known)",drawing_file_or_photo (qualitative only),notes

@@ -1,0 +1,22 @@
+\begin{table}
+\tbl{Circle (radius 20\,mm) and square (side 20\,mm) tasks with the six methods (computational and simulated). The networks are retrained for each shape; the ANN and ANN+FABRIK rows are over five seeds, with the standard deviation of the IK error where it is above $10^{-2}$\,mm.}
+{\small\begin{tabular}{llcccc} \toprule
+Task & Method & IK error (mm) & Limit violations & Outline dev.\ (mm) & Gates passed \\ \midrule
+Circle & Analytic & $< 4 \times 10^{-4}$ & 0 & 0.15 & 1 of 1 \\
+ & DLS, adaptive damping & $< 4 \times 10^{-4}$ & 442 & 3.16 & 0 of 1 \\
+ & Pseudoinverse & $< 4 \times 10^{-4}$ & 442 & 3.16 & 0 of 1 \\
+ & Null-space & $< 4 \times 10^{-4}$ & 0 & 0.15 & 1 of 1 \\
+ & ANN & 1.68 $\pm$ 0.28 & 0 & 1.20 & 2 of 5 \\
+ & ANN+FABRIK & $< 4 \times 10^{-4}$ & 0 & 0.15 & 5 of 5 \\
+\midrule
+Square & Analytic & $< 4 \times 10^{-4}$ & 0 & 0.32 & 1 of 1 \\
+ & DLS, adaptive damping & $< 4 \times 10^{-4}$ & 486 & 2.45 & 0 of 1 \\
+ & Pseudoinverse & $< 4 \times 10^{-4}$ & 486 & 2.45 & 0 of 1 \\
+ & Null-space & $< 4 \times 10^{-4}$ & 0 & 0.24 & 1 of 1 \\
+ & ANN & 1.61 $\pm$ 0.30 & 0 & 1.20 & 4 of 5 \\
+ & ANN+FABRIK & $< 4 \times 10^{-4}$ & 0 & 0.32 & 5 of 5 \\
+\bottomrule
+\end{tabular}}
+\tabnote{IK error: RMS distance from the commanded points under the nominal forward kinematics. Limit violations: waypoints outside the planning limits (mean over seeds). Outline dev.: RMS distance of the simulated pen path to the drawn outline in the record model.}
+\label{tab:shapes}
+\end{table}

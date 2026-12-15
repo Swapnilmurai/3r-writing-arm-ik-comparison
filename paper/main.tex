@@ -1,0 +1,319 @@
+% Manuscript in the Taylor & Francis Interact layout (NLM reference style)
+\documentclass[]{interact}
+
+\usepackage{epstopdf}% To incorporate .eps illustrations using PDFLaTeX, etc.
+\usepackage[caption=false]{subfig}% Support for small, `sub' figures and tables
+
+\usepackage[numbers,sort&compress]{natbib}% Citation support using natbib.sty
+\bibpunct[, ]{[}{]}{,}{n}{,}{,}% Citation support using natbib.sty
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}% Bibliography support using natbib.sty
+\makeatletter% @ becomes a letter
+\def\NAT@def@citea{\def\@citea{\NAT@separator}}% Suppress spaces between citations using natbib.sty
+\makeatother% @ becomes a symbol again
+
+% Author-defined macros (kept together in the preamble, as the journal asks)
+\newcommand{\ie}{i.e.\ }
+\newcommand{\mNm}{mN\,m}
+\newcommand{\runin}[1]{\par\medskip\noindent\textit{#1}\hspace{0.4em}}
+\providecommand{\urlprefix}{Available from: }
+\providecommand{\url}[1]{\texttt{#1}}
+
+\begin{document}
+
+\articletype{ARTICLE}
+
+\title{Inverse kinematics for a low-cost open-loop stepper-driven 3R writing arm: a six-method computational and MuJoCo simulation comparison}
+
+\author{
+\name{Swapnil Murai\textsuperscript{a}\thanks{CONTACT Swapnil Murai. Email: [to be added]} and [co-author(s) to be confirmed]\textsuperscript{a}}
+\affil{\textsuperscript{a}[Department to be completed], Maulana Azad National Institute of Technology, Bhopal, India}
+}
+
+\maketitle
+
+\begin{abstract}
+Low-cost writing arms built from hobby parts, of the kind that could demonstrate handwriting to children, usually run open loop, so whatever the inverse kinematics (IK) computes is what the motors are told to do. This paper compares six IK methods for a planar 3R writing arm with stepper drivers, no encoders and no pen lift: a closed form, damped least squares, the pseudoinverse, a null-space method, a neural network, and the network followed by FABRIK. They solve the path that writes ROBOT in one pen-down stroke, then a circle and a square, and each joint trajectory is turned into timed half-steps and run in MuJoCo against pass-or-fail gates. Methods that receive the redundancy parameter from an offline planner are kept apart from those that resolve it themselves. The closed form, the null-space method and the network with FABRIK place the pen within 0.001\,mm of every waypoint, stay inside the limits and pass every gate (simulated pen RMS error 0.24 to 0.27\,mm). Damped least squares and the pseudoinverse coincide and leave the planning margin for 70\,\% of the path. The uncorrected network has a 1.79\,mm RMS error and fails the step-acceleration gate in two of five seeds. A zero-phase Gaussian smoothing of the joint trajectories, fixed before the runs and applied unchanged to the circle and the square, removes the network's step-acceleration failures on all three paths (two of five seeds on ROBOT, three on the circle, one on the square) but neither the network's error nor the joint-limit failures of the other two methods. Three simple pen-angle rules make the same closed form valid at only 41 to 67\,\% of waypoints. Nothing was measured on the arm: servo, step-limit, backlash and friction values are assumed, so the results are sensitivity analyses under a stated model, and a hardware protocol is fixed before any measurement.
+\end{abstract}
+
+\begin{keywords}
+inverse kinematics; redundant manipulator; stepper motor; open-loop control; neural network; FABRIK; MuJoCo; low-cost robot; handwriting robot
+\end{keywords}
+
+
+\section{Introduction}\label{sec:intro}
+
+Robots have been used as handwriting partners for children. In the CoWriter work a child teaches a small humanoid robot to write, and the robot's handwriting is simulated and shown on a tablet~\cite{Hood2015,Lemaignan2016}; a later study compared a robot that learns from the child with one that does not and measured the children's learning gains~\cite{Chandra2020}. A low-cost arm that draws on paper is a different platform from those humanoids. One use we have in mind is a writing demonstrator for early handwriting teaching, which draws a letter or a simple shape so that the child can watch the order and direction in which the pen moves, at a speed the teacher can set. The present build has no pen lift, so it draws only single-stroke figures: the word ROBOT as one path, a circle or a square. This use is the motivation for the study and not a result of it: no children, no teaching and no learning outcome enter this paper, and the arm's value for teaching remains to be tested.
+
+We study a planar 3R arm for three reasons. It is the smallest planar arm for which writing is redundant: the pen position fixes two coordinates and three joints leave a one-parameter family of solutions, whereas a planar 2R arm has at most two solutions per point and no continuous choice, so how the third joint is resolved becomes part of the method. It needs only three motors, which keeps a build of this kind inexpensive. And its kinematics are exact and simple, so a difference between methods comes from the methods and not from the arm model.
+
+The arm studied here has three 3D-printed links, three 28BYJ-48 steppers on ULN2003 drivers, an Arduino Mega 2560, no encoders and no pen lift, and writes ROBOT as one continuous pen-down path. Without feedback, whatever the inverse kinematics (IK) computes is what the arm is told to do, rounded to half-steps of 0.0879$^\circ$ and limited by the step rate and acceleration the motors can sustain. The pen position fixes two coordinates and the arm has three joints, so a method either receives the redundancy choice from a planner or makes it itself; the joint limits cannot be sensed; and a solution that is rough between waypoints asks the motors for step accelerations they may not deliver.
+
+This paper compares six IK methods on the ROBOT path under one protocol: a closed form, three Jacobian methods (damped least squares, the pseudoinverse and a null-space method), a neural network, and the network followed by FABRIK. It gives all six the same waypoints, limits and validity rule, and separates methods given the redundancy parameter by an offline planner from those that resolve it themselves (Section~\ref{sec:methods}). It reports computational results (Section~\ref{sec:phasec}), turns each trajectory into timed half-steps and runs it in MuJoCo against pass-or-fail gates, with the actuator torque, the sensitivity to backlash, friction and speed, a circle and a square, and a trajectory-smoothing ablation (Section~\ref{sec:phased}). A hardware protocol is fixed before any measurement (Section~\ref{sec:hardware}). Nothing was measured on the arm, and the servo, damping, friction, backlash and step-limit values are assumed or provisional, so the numbers describe the methods under a stated model and not what the arm will draw.
+
+
+\section{Related work}\label{sec:related}
+
+Damped least squares bounds the joint steps near a singularity (Nakamura and Hanafusa~\cite{Nakamura1986}), and a redundant arm can be steered in the null space of the Jacobian towards a secondary goal~\cite{Liegeois1977,Siciliano2009}. FABRIK converges in few iterations~\cite{Aristidou2011} but has no notion of joint limits.
+
+Zhao et al.~\cite{Zhao2023} ran a network trained on measured data in open loop on a stepper-driven Delta robot, and Gholami et al.~\cite{Gholami2021} add backlash to a network IK controller for a Delta robot in simulation. Bai and Hsieh~\cite{Bai2024} run FABRIK before a custom network, and Murai et al.~\cite{Murai2025} combine a network, FABRIK, a control barrier function and a Lyapunov function for letters and shapes on a 3R manipulator; ANN and ANN+FABRIK here follow the network-then-FABRIK order of the latter without the barrier and Lyapunov parts. Tang et al.~\cite{Tang2024} choose IK solutions by a learned execution time for dual-arm moves, without a stepper model.
+
+\runin{What is and is not claimed.} The network-then-FABRIK hybrid, networks on stepper arms in open loop and backlash in a network IK loop are prior work and are not claimed. The claim is narrower: (i)~evaluating IK output as timed steps against assumed step-rate and step-acceleration limits of an open-loop stepper, so that methods are compared by which limit they cross and at what pen speed (a claim about the evaluation, not the arm); (ii)~treating the redundancy resolver as part of the method; and (iii)~testing whether the ranking changes under assumed backlash and friction (here it does not, and the gap narrows; Section~\ref{sec:sens}). A fourth, smaller item is a smoothing ablation whose filter and strength were fixed before the runs (Section~\ref{sec:smooth}); it is reported as a check on the evaluation, not as a method.
+
+
+\section{The arm, the ROBOT path and the step model}\label{sec:arm}
+
+Figure~\ref{fig:arm} shows the arm as built. With no feedback, every position in this paper is computed from a model; the evidence classes are defined in the Declarations.
+
+\begin{figure}
+\centering
+\resizebox*{12cm}{!}{\includegraphics{figs/fig1_arm.jpg}}
+\caption{Photograph of the 3R writing arm studied: three 3D-printed links on a round base, with the pen held in the third link. The photograph shows the build only; nothing in this paper was measured on it.}\label{fig:arm}
+\end{figure}
+
+\subsection{Geometry, frames and limits}\label{sec:geom}
+
+The link spacings are $l_1 = 120$\,mm and $l_2 = 100$\,mm, and the pen tip lies $l_3 = 57.5$\,mm from the third joint axis (corrected from the CAD value of 60\,mm). $X$ points right and $Y$ forward; joint angles $q_i$ are relative to the preceding link and positive clockwise, so $q = (0,0,0)$ is the arm stretched along $+Y$. With $\varphi_i = q_1 + \dots + q_i$ the pen position is
+\begin{equation}
+X = l_1 \sin\varphi_1 + l_2 \sin\varphi_2 + l_3 \sin\varphi_3, \qquad
+Y = l_1 \cos\varphi_1 + l_2 \cos\varphi_2 + l_3 \cos\varphi_3 .
+\label{eq:fk}
+\end{equation}
+The home pose is $q = (-45^\circ, -45^\circ, -45^\circ)$, with the pen at $(-225.5, 44.2)$\,mm. The operating limits are $\pm 90^\circ$, $\pm 125^\circ$ and $\pm 90^\circ$ (the $q_2$ bound is an unconfirmed CAD estimate); planning keeps every joint $5^\circ$ inside its limit and the pen in the region $Y \ge 20$\,mm with a 5\,mm margin. Each point has a one-parameter family of solutions, indexed by the absolute pen-link angle $\varphi_3$ and the elbow branch; every method uses the branch $q_2 < 0$.
+
+\subsection{The ROBOT path and the step model}\label{sec:path}
+
+The arm cannot lift its pen, so ROBOT is one continuous pen-down path that includes the approach from home and the connectors between letters. The word is 40\,mm high and 151.6\,mm wide. The reference path has 4961 waypoints at 0.16\,mm spacing and lasts 81.7\,s (10\,mm/s, 50\,mm/s$^2$, a stop at each of 11 corners); all waypoints are reachable, the smallest singular value $\sigma_2$ of the position Jacobian is 71.8\,mm/rad, and the elbow branch never switches. $\varphi_3$ along the path was chosen once, offline, by dynamic programming over continuity, conditioning and limit margin. One output revolution is 4096 half-steps (measured on one motor), so a half-step is $\Delta = 2\pi/4096 = 0.0879^\circ$, with a quantisation error of at most $0.0439^\circ$ per joint that does not accumulate. The step model has no missed steps, friction, resonance or backlash. Table~\ref{tab:params} lists which inputs are measured and which are assumed.
+
+\begin{table}
+\tbl{Parameters of the arm model and the status of each value.}
+{\small\begin{tabular}{lll} \toprule
+Parameter & Value & Status \\ \midrule
+Link lengths $l_1$, $l_2$ & 120\,mm, 100\,mm & CAD \\
+Pen-tip offset $l_3$ & 57.5\,mm & Measured, provisional \\
+Joint limits $q_1$, $q_2$, $q_3$ & $\pm 90^\circ$, $\pm 125^\circ$, $\pm 90^\circ$ & CAD estimate, unconfirmed \\
+Half-steps per output revolution & 4096 & Measured on one motor \\
+Step-rate limit & 341.33\,Hz ($30^\circ$/s) & Assumed \\
+Step-acceleration limit & 1500\,Hz/s & Assumed \\
+Backlash & $0^\circ$ & Not measured \\
+Pen speed and acceleration & 10\,mm/s, 50\,mm/s$^2$ & Assumed time law \\ \bottomrule
+\end{tabular}}
+\label{tab:params}
+\end{table}
+
+
+\section{The six IK methods}\label{sec:methods}
+
+All six methods (Table~\ref{tab:methods}) solve the same 4961 waypoints from the same home pose, branch and limits, and none clips its output: an invalid solution is returned as computed and flagged. Class~A methods take the pen position and $\varphi_3$ from the offline planner of Section~\ref{sec:path}; class~B methods take only the pen position and resolve the redundancy themselves, step by step. A cross-class comparison therefore compares a solver together with its redundancy resolver, not solvers alone.
+
+\begin{table}
+\tbl{The six IK methods.}
+{\small\begin{tabular}{llp{4.4cm}p{3.7cm}} \toprule
+Method & Class & How it picks a solution & Fixed settings \\ \midrule
+Analytic & A & Closed form from the pen position and $\varphi_3$, branch $q_2<0$ & None \\
+DLS, adaptive damping & B & Damped minimum-norm Newton step; damping fades out as $\sigma_2$ grows & $\lambda_{\max} = 14.07$\,mm, $\varepsilon = 30$\,mm/rad \\
+Pseudoinverse & B & Undamped minimum-norm step; flags a waypoint if $\sigma_2 < 1$\,mm/rad & Abort threshold 1\,mm/rad \\
+Null-space & B & Minimum-norm step plus the projected gradient of $\ln\sigma_2$ and a joint-limit barrier & Gain 0.01\,rad/mm, barrier from $10^\circ$ \\
+ANN & A & Learned map $(X, Y, \varphi_3) \to (q_1, q_2, q_3)$, no correction & 3--100--100--3, 10\,803 parameters, 5 seeds \\
+ANN+FABRIK & A & ANN output as the start; FABRIK removes the residual & Tolerance 0.001\,mm, $\le 250$ sweeps \\ \bottomrule
+\end{tabular}}
+\label{tab:methods}
+\end{table}
+
+The Jacobian methods share one iteration, with the position error $e$ and the $2\times 3$ position Jacobian $J$:
+\begin{equation}
+\Delta q = J^{\mathsf T}\,(J J^{\mathsf T} + \lambda^2 I)^{-1} e, \qquad
+\lambda^2 = \lambda_{\max}^2 \max\!\bigl(0,\; 1 - (\sigma_2/\varepsilon)^2\bigr).
+\label{eq:dls}
+\end{equation}
+The pseudoinverse sets $\lambda = 0$. The null-space method adds $N\, g\, \Delta s\, \nabla H(q)$, with $N = I - J^{+}J$, gain $g$, path increment $\Delta s$ and $H(q) = \ln\sigma_2$ minus a quadratic barrier on the distance to each joint limit; the gain was fixed before the ROBOT path was evaluated. The ANN is the network of our earlier work~\cite{Murai2025}, retrained for this geometry in NumPy with Adam~\cite{Kingma2015} on uniform joint samples, with a 20\,\% test split held out and samples within 1\,mm of a ROBOT waypoint removed. FABRIK works on the base-to-wrist two-link chain with the wrist target at the pen position minus $l_3$ along $\varphi_3$, so the pen-link angle is exact by construction.
+
+
+\section{Computational results}\label{sec:phasec}
+
+\emph{Evidence class: computational.} Errors are measured against the nominal forward kinematics of Eq.~\eqref{eq:fk} on the 4961-waypoint path, with no dynamics, step quantisation or hardware.
+
+\subsection{Accuracy and limit compliance}
+
+A waypoint is valid when its position error is below 0.001\,mm, every joint is inside the planning limits, $Y \ge 20$\,mm, the elbow is on the $q_2<0$ branch and no flag was raised, so the uncorrected ANN scores 0\,\% valid by construction and its `within 0.5\,mm' column is the informative one. In Table~\ref{tab:phasec} the analytic solver, the null-space method and ANN+FABRIK place the pen within 0.001\,mm of every waypoint inside the planning limits; DLS and the pseudoinverse are equally exact but leave the $5^\circ$ planning margin at 3494 of 4961 waypoints (70\,\%).
+
+\begin{table}
+\tbl{Results on the ROBOT path (computational). Time is the mean per waypoint of interpreted Python/NumPy code, not of the Arduino. Seed rows are mean $\pm$ sd over five seeds.}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}\begin{tabular}{lcccccc} \toprule
+Method & RMSE (mm) & $\le 0.5$\,mm (\%) & Valid (\%) & Limit viol. & Margin viol. & Time ($\umu$s) \\ \midrule
+Analytic & $3.6\times 10^{-14}$ & 100.0 & 100.0 & 0 & 0 & 9.6 \\
+DLS, adaptive damping & $1.0\times 10^{-4}$ & 100.0 & 29.6 & 3143 & 3494 & 54.0 \\
+Pseudoinverse & $1.0\times 10^{-4}$ & 100.0 & 29.6 & 3143 & 3494 & 52.3 \\
+Null-space & $9.9\times 10^{-5}$ & 100.0 & 100.0 & 0 & 0 & 270.9 \\
+ANN (5 seeds) & $1.79 \pm 0.29$ & $6.6 \pm 4.0$ & 0.0 & 0 & 0 & 21.2 \\
+ANN+FABRIK (5 seeds) & $3.9\times 10^{-4}$ & 100.0 & 100.0 & 0 & 0 & 71.3 \\ \bottomrule
+\end{tabular}}
+\tabnote{`$\le 0.5$\,mm' is the share of waypoints with a position error within 0.5\,mm; `Limit viol.' and `Margin viol.' count waypoints outside the operating limits and the planning margin. Seed rows give the mean over five seeds; the standard deviation is shown where it is above $10^{-2}$\,mm, and is $2.6\times 10^{-5}$\,mm for ANN+FABRIK.}
+\label{tab:phasec}
+\end{table}
+
+DLS and the pseudoinverse are identical because the damping never acts: the smallest $\sigma_2$ is 71.8\,mm/rad, far above the damping onset $\varepsilon = 30$\,mm/rad. Both drift towards a limit (the first 1467 waypoints are valid, and at worst a joint is $32.8^\circ$ beyond its operating limit), and nothing in a minimum-norm step opposes the drift. The null-space method removes it (smallest joint margin $6.1^\circ$) by moving $\varphi_3$ by up to $19.2^\circ$ from the offline plan, at the price of being about five times slower than the pseudoinverse.
+
+The ANN alone is the least accurate solver (RMSE $1.79 \pm 0.29$\,mm, seeds 1.55 to 2.29\,mm; largest error $3.91 \pm 0.50$\,mm), and the error belongs to the network. No ANN solution leaves the limits, but its largest $q_2$ acceleration is 72 to 228\,$^\circ$/s$^2$ against 30\,$^\circ$/s$^2$ for the analytic solution, which matters for Section~\ref{sec:phased}. FABRIK removes the ANN error at every waypoint of every seed.
+
+\subsection{The redundancy resolver decides the outcome}\label{sec:policy}
+
+Table~\ref{tab:policy} keeps the analytic solver and changes only the $\varphi_3$ policy. With the offline plan every waypoint is valid. With a constant $\varphi_3$, a radial rule or an equal-curl rule ($q_3 = q_2$), the same solver leaves the limits within the first 31 to 53\,\% of the path and ends with only 41 to 67\,\% of waypoints valid. The `Analytic' row of Table~\ref{tab:phasec} is therefore the result of the solver together with its planner, and the same holds for ANN and ANN+FABRIK.
+
+\begin{table}
+\tbl{Analytic solver under four $\varphi_3$ policies (computational).}
+{\small\begin{tabular}{lcccc} \toprule
+$\varphi_3$ policy & Valid (\%) & Limit violations & Completion (\%) & Smallest margin ($^\circ$) \\ \midrule
+Offline plan (reference) & 100.0 & 0 & 100.0 & 7.2 \\
+Constant, home value & 66.6 & 1314 & 53.2 & $-34.5$ \\
+Radial: bearing plus home offset & 40.7 & 2193 & 30.6 & $-18.3$ \\
+Equal curl, $q_3 = q_2$ & 46.9 & 1667 & 30.8 & $-10.7$ \\ \bottomrule
+\end{tabular}}
+\label{tab:policy}
+\end{table}
+
+
+\section{MuJoCo simulation}\label{sec:phased}
+
+\emph{Evidence class: simulated.} The results come from a step-command model and a MuJoCo model with assumed servo, damping and backlash values, with the pen in free air except where friction is added. There is no stepper physics (no missed steps, detent, resonance or torque--speed limit) and no measurement on the arm.
+
+\subsection{Model and gates}\label{sec:gates}
+
+Each joint trajectory goes through the step model of Section~\ref{sec:path}, and the stepped joint angles are sent as targets to three position actuators in MuJoCo 4.0.1 (Todorov et al.~\cite{Todorov2012}; 1\,ms time step); the pen tip is a site 57.5\,mm along the third link. The servo gains (0.7, 0.5 and 0.3\,N\,m/rad), damping and torque limit ($\pm 34.3$\,\mNm) are taken from the model file, which marks the damping as provisional. A run passes when joint limits and regions stay inside the planning limits, step rate and acceleration stay below the assumed 341.33\,Hz and 1500\,Hz/s, and the IK solution is inside the planning limits. Passing says nothing about the arm.
+
+\subsection{Results}\label{sec:results}
+
+In the record model (Table~\ref{tab:phased}) the analytic solver, the null-space method and ANN+FABRIK (all five seeds) pass every gate with a pen RMS error of 0.24 to 0.27\,mm (0.13 to 0.14\,mm in the step model alone; the servo dynamics add the rest). DLS and the pseudoinverse fail on joint limits, and the pen falls 32.5\,mm behind the command. Two ANN seeds fail the step-acceleration gate (1,632 and 2,600\,Hz/s) and three pass (1,007 to 1,239\,Hz/s), while the analytic solution needs 377\,Hz/s; the count of three in five depends on an assumed limit, the finding that the ANN commands three to seven times the analytic acceleration does not.
+
+\begin{table}
+\tbl{Results in the record model (simulated; free air; assumed servo values; ranges are over five seeds).}
+{\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{lcccc} \toprule
+Method & Gates passed & Pen RMS (mm) & Pen max (mm) & Peak step accel.\ (Hz/s) \\ \midrule
+Analytic & 1 of 1 & 0.24 & 1.01 & 377 \\
+DLS, adaptive damping & 0 of 1 & 13.74 & 32.46 & 386 \\
+Pseudoinverse & 0 of 1 & 13.74 & 32.46 & 386 \\
+Null-space & 1 of 1 & 0.27 & 0.97 & 325 \\
+ANN (5 seeds) & 3 of 5 & 1.58 to 2.31 & 3.54 to 4.59 & 1,007 to 2,600 \\
+ANN+FABRIK (5 seeds) & 5 of 5 & 0.24 & 1.00 to 1.04 & 376 to 379 \\ \bottomrule
+\end{tabular}}
+\label{tab:phased}
+\end{table}
+
+\runin{Actuator torque.} No run saturates a motor (Table~\ref{tab:torque}). In the raw runs the largest peak is 5.4\,\mNm\ (DLS and the pseudoinverse, which also leave the limits) against the assumed 34.3\,\mNm; after smoothing (Section~\ref{sec:smooth}) it is 5.8\,\mNm\ (ANN). No method comes within a factor of 5.9 of the limit, so torque does not separate the methods here. The simulated torque is that of the assumed position servos in free air; it says nothing about the stall or pull-out torque of a 28BYJ-48, which was not modelled.
+
+\input{tables/tab_torque}
+
+\subsection{Sensitivity to the model, backlash, friction and speed}\label{sec:sens}
+
+\runin{Model and backlash.} In a stiff model (300\,N\,m/rad) and an earlier CAD-derived model every run has the same pass or fail outcome, but the exact solvers give 0.08 to 0.10\,mm, so 0.24\,mm describes the assumed servo and not the arm. With an illustrative backlash of $0.25^\circ$, $0.5^\circ$ and $1^\circ$ on every joint, the errors of the exact solvers grow together while the ANN hardly moves until $1^\circ$, where its gap to the corrected solvers shrinks from 1.4\,mm to 0.4\,mm.
+
+\runin{Friction.} With dry joint friction (0.5 to 4\,\mNm) and pen--paper Coulomb friction ($\mu$ from 0 to 0.6, normal force 0.10\,N), all assumed, the analytic error is 0.24\,mm at $\mu = 0$ and 0.41, 1.40 and 2.03\,mm at $\mu = 0.1$, 0.4 and 0.6 (Figure~\ref{fig:fric}a), and 0.45, 0.80 and 1.37\,mm for joint friction of 1, 2 and 4\,\mNm\ (Figure~\ref{fig:fric}b). The order of the methods does not change, but friction narrows the gap to the network, from 1.44\,mm to 0.45\,mm at $\mu = 0.6$, as backlash does.
+
+\runin{Speed.} Re-timing the plans by a uniform factor gives 5 to 50\,mm/s. The analytic error is 0.24\,mm at the planned 10\,mm/s, 0.75\,mm at 20, 1.40\,mm at 30 and 3.06\,mm at 50\,mm/s (Figure~\ref{fig:fric}c). The uncorrected network exceeds the assumed acceleration limit at 15\,mm/s, only the null-space plan passes both limits at 20\,mm/s, and none passes at 30\,mm/s, where the analytic plan's shortest step interval (2.65\,ms) is below the 2.93\,ms the step-rate limit allows. Most of the speed dependence belongs to the soft assumed servo (tripling its stiffness lowers the analytic error at 40\,mm/s from 2.22 to 1.03\,mm), so these speeds show where the assumed limits begin to matter, not how fast the real 28BYJ-48 can write.
+
+\begin{figure}
+\centering
+\resizebox*{12.5cm}{!}{\includegraphics{figs/fig2_friction_speed.png}}
+\caption{Simulated pen RMS error of four plans in the MuJoCo record model with assumed friction and pen speed (one deterministic run per point). (a)~Pen--paper friction coefficient $\mu$. (b)~Dry friction at each joint. (c)~Pen speed in free air; dotted lines mark where the analytic plan reaches the assumed step-acceleration (20\,mm/s) and step-rate (30\,mm/s) limits. (d)~Analytic plan against speed with no, low ($\mu = 0.1$, 0.5\,\mNm\ per joint) and moderate friction ($\mu = 0.4$, 2\,\mNm\ per joint). Pen force 0.10\,N; all friction values, the pen force and the step limits are assumed.}\label{fig:fric}
+\end{figure}
+
+\subsection{Circle and square tasks}\label{sec:shapes}
+
+The six methods were also run on a circle of radius 20\,mm and a square of side 20\,mm centred at $(-60, 120)$\,mm, with the same planner, time law, validity rule and settings and networks retrained for each shape (Table~\ref{tab:shapes}). The three methods that were exact on ROBOT are exact on both shapes (pen error below 0.0004\,mm; every run passes all checks), with a record-model RMS distance to the drawn outline of 0.15\,mm on the circle and 0.24 to 0.32\,mm on the square. DLS and the pseudoinverse again coincide and leave the limits after 52\,\% of the circle and 54\,\% of the square. The network misses by $1.68 \pm 0.28$\,mm and $1.61 \pm 0.30$\,mm and passes all checks in 2 of 5 and 4 of 5 runs, every failure being the step-acceleration limit.
+
+\input{tables/tab_shapes}
+
+\subsection{Trajectory smoothing}\label{sec:smooth}
+
+The ANN's failures above are step-acceleration failures, so a natural question is whether a simple filter on the joint trajectory removes them, and whether it does so at the price of accuracy. The protocol was fixed before the runs and nothing was tuned afterwards or for any one method. A zero-phase Gaussian filter (SciPy \texttt{gaussian\_filter1d}, edge values held at the ends) with $\sigma = 5$ waypoints, which is 82\,ms at the mean waypoint interval of 16.5\,ms, is applied to every joint column of each method's joint trajectory before the step plan is made. The record model is the primary model and the stiff replay model (300\,N\,m/rad) a sensitivity check; all 14 stored runs (six methods, five seeds for each network) were run raw and smoothed. The raw rows reproduce the stored results of Table~\ref{tab:phased} in both models.
+
+The filter changes no joint angle by more than $0.36^\circ$ (the largest change in each of the 14 runs is $0.27^\circ$ to $0.36^\circ$). It shifts the start pose by up to $0.24^\circ$, about two to three half-steps, and the end pose by up to $0.10^\circ$, and it moves the analytic command $0.048$\,mm (RMS) from the exact IK solution; the total number of half-steps falls by about 110 (7333 to 7223 for the analytic plan). Table~\ref{tab:smoothing} gives the outcome.
+
+\input{tables/tab_smoothing}
+
+\begin{itemize}
+\item Both ANN step-acceleration failures disappear: seeds 1 and 3 fall from 1,632 and 2,600\,Hz/s to 509 and 457\,Hz/s, and all five seeds pass (peak 526\,Hz/s). The same holds in the stiff replay model.
+\item The ANN's accuracy does not change (pen RMS error 1.57 to 2.31\,mm smoothed, 1.58 to 2.31\,mm raw), so the gap to ANN+FABRIK (0.24\,mm) remains.
+\item DLS and the pseudoinverse still fail, on joint and planning limits, with a pen RMS error of 13.74\,mm; a $0.3^\circ$ filter cannot undo a drift of tens of degrees.
+\item The three methods that passed still pass, but their peak step acceleration rises (analytic 377 to 466, null-space 325 to 476, ANN+FABRIK 376 to 379 raw and 466 smoothed, all in Hz/s), well under the assumed 1500\,Hz/s. The cause of the rise was not investigated.
+\item In the record model the pen RMS error of these methods is unchanged (analytic 0.24\,mm before and after). In the stiff replay model, whose servo lag is small, it rises from 0.097 to 0.109\,mm (analytic), from 0.096 to 0.107\,mm (null-space) and from 0.097 to 0.108--0.109\,mm (ANN+FABRIK), and the largest error of the analytic plan from 0.28 to 0.68\,mm.
+\item Peak torque stays at or below 5.8\,\mNm\ (Table~\ref{tab:torque}), with no saturation.
+\end{itemize}
+
+\runin{The circle and the square.} The same filter, with the same $\sigma$ and without retuning, was then applied to the circle and the square of Section~\ref{sec:shapes} (28 stored runs, each raw and smoothed, record model only). The raw rows reproduce the stored shape results exactly: the differences in peak step acceleration and in outline deviation are zero in all 28 runs. Table~\ref{tab:smoothing_shapes} gives the outcome and Figure~\ref{fig:circle_smooth} shows one run.
+
+\input{tables/tab_smoothing_shapes}
+
+\begin{itemize}
+\item The network's step-acceleration failures disappear on both shapes: all five seeds pass on the circle (from 2 of 5) and on the square (from 4 of 5). The largest peak over the seeds falls from 1,708 to 715\,Hz/s on the circle and from 2,151 to 809\,Hz/s on the square.
+\item The network's accuracy does not change: its outline deviation is 0.76 to 1.76\,mm on the circle before and after, and 0.69 to 1.77\,mm raw and 0.64 to 1.78\,mm smoothed on the square.
+\item DLS and the pseudoinverse still fail on both shapes, on joint and planning limits (outline deviation 3.16\,mm on the circle, 2.45 and 2.43\,mm on the square).
+\item The methods that passed still pass. Their peak step acceleration rises, as on ROBOT, but stays well under the assumed 1,500\,Hz/s (Table~\ref{tab:smoothing_shapes}), and their outline deviation changes by at most 0.02\,mm. No run saturates a motor in any of the 56 runs of the two shapes.
+\end{itemize}
+
+\begin{figure}
+\centering
+\resizebox*{11.5cm}{!}{\includegraphics{figs/fig3_circle_smoothing.png}}
+\caption{Smoothing the joint trajectory of the circle in the MuJoCo record model (simulated; assumed servo values), for ANN seed~1, which fails the step-acceleration gate raw and passes smoothed. (a)~MuJoCo view of the arm at its final logged joint angles, with the desired circle (grey) and the executed pen trails, raw (orange) and smoothed (blue); the two trails differ by at most 0.61\,mm. The arm is drawn from its CAD mesh model, posed at the logged angles; the record model itself represents the links by simpler shapes. (b)~Radial deviation $r - R$ of the pen from the circle; its largest magnitude is 3.71\,mm raw and 3.75\,mm smoothed, against 0.57\,mm for ANN+FABRIK (seed~1, smoothed). (c)~Planned step acceleration over the whole run; the raw peak of 1,708\,Hz/s exceeds the assumed limit of 1,500\,Hz/s and the smoothed peak is 686\,Hz/s.}\label{fig:circle_smooth}
+\end{figure}
+
+Smoothing is therefore a cheap fix for a step-acceleration failure and for nothing else in this study. It does not change which methods fail on the limits, and it does not make the network accurate. The result rests on one filter strength, three paths, one assumed acceleration limit and a simulated servo; the ANN's pass counts of five in five are as much a statement about the 1,500\,Hz/s assumption as the earlier counts of three, two and four in five.
+
+
+\section{Hardware protocol and recording}\label{sec:hardware}
+
+\emph{Evidence class: none yet; nothing in Sections~\ref{sec:phasec} and~\ref{sec:phased} is validated until measurements exist.} Stage~1 calibrates the inputs of Table~\ref{tab:params} (step count, backlash, home repeatability, step-rate and acceleration limits, pen-tip offset) before any drawing run, and the simulation is then re-run. Stage~2 is four drawing runs (analytic, null-space, ANN seed~4 and ANN+FABRIK seed~4), first slowed with the paper removed, all logged and none excluded after its result is seen. The Arduino log shows only that a run completed as commanded, so the pen position comes from 68 ruler or caliper checkpoints; a ruler cannot resolve the 0.24\,mm predicted for the exact solvers, only the ANN (about 1.7\,mm). Agreement with the simulation would be evidence about the model, not a validation of a method.
+
+
+\section{Discussion and limitations}\label{sec:disc}
+
+\subsection{What the results support}
+
+Three methods place the pen exactly and stay inside the limits, in the kinematic tables and in the simulation: the closed form, the null-space method and ANN+FABRIK. Their simulated errors differ by less than the step model's 0.13 to 0.14\,mm, so cost separates them: the closed form needs the planner's $\varphi_3$ and is fastest, the null-space method needs no planner and is slowest, and ANN+FABRIK needs a planner and a network and here only reproduces the closed form. The redundancy resolver matters more than the solver: the same closed form is valid at only 41 to 67\,\% of waypoints under three simple $\varphi_3$ policies (Table~\ref{tab:policy}), and DLS and the pseudoinverse fail because they lack a limit-aware secondary objective, not because they lack damping. The uncorrected network is the weakest solver in both evidence classes and asks the motors for three to seven times the analytic step acceleration. Smoothing the joint trajectory removes the network's step-acceleration failures without changing this ranking, which is evidence that the ranking is not an artefact of trajectory roughness (Section~\ref{sec:smooth}).
+
+\runin{What caps the speed.} A pilot (computational and simulated) replaced the planner's $\varphi_3$ by a correction that lowers the planned step acceleration, and it raised the whole-path speed factor that passes both assumed gates by one grid step (1.5 to 2.0 on the circle and the square). The gain does not survive a simple alternative: the baseline peak lies in the first waypoints, where the arm leaves home at rest, and is set by the time law and not by $\varphi_3$, so stretching the drawing time by about 1 to 3\,\% at 2.5 times the planned speed lets the planner's own $\varphi_3$ pass on all three tasks. At 3 times the planned speed both plans fail the step-rate gate (2.66\,ms against 2.93\,ms allowed). In this model the speed limit is therefore set by the time law and the step scheduler and not by the redundancy choice; whether exceeding the assumed gates loses steps on the arm is untested.
+
+\runin{What encoders would add.} The arm has no encoders, which is why backlash, missed steps and drift are assumed values here and not measurements. An encoder at each joint output would turn them into data: a move repeated in both directions gives the backlash, the difference between the step count and the encoder count gives missed steps, and the reading at the home pose shows the drift of the zero. A 12-bit absolute encoder resolves 4096 counts per revolution, the same $0.0879^\circ$ as one half-step of the present drive, so a single missed half-step would be visible. The readings would replace the ruler checkpoints of Section~\ref{sec:hardware} by joint-level data, let the assumed servo and backlash values be fitted, and allow a correction of the commanded step count, which would turn the arm from open to closed loop and change the premise of this paper. We did not simulate such a loop: a virtual encoder only reproduces the disturbances that are put into it, so it would add assumed values to assumed values, and the comparison here stays open loop. The costs are three sensors, their mounting on 3D-printed links and the wiring, which work against the low cost that motivates the arm.
+
+\subsection{Limitations}
+
+\begin{itemize}
+\item No physical measurement: the servo, damping, step-limit, backlash, friction, pen-force and torque-limit values are assumed or provisional, and the steppers are idealised.
+\item One arm geometry and branch and three tasks at one placement. The class~A planner was designed for this path, five seeds give a range and not a distribution, and run times from interpreted Python say nothing about the Arduino.
+\item The smoothing study uses one filter strength on three paths (the circle and the square in the record model only), and its outcome for the network depends on the assumed step-acceleration limit.
+\end{itemize}
+
+
+\section{Conclusion}\label{sec:concl}
+
+On the ROBOT path of a low-cost open-loop 3R arm, the closed form, the null-space method and ANN+FABRIK each place the pen exactly and stay inside the joint limits, computationally and in MuJoCo with an assumed servo model. DLS and the pseudoinverse coincide and leave the planning margin, and the uncorrected network is accurate to about 1.8\,mm and asks the motors for several times the step acceleration; a light smoothing of the joint trajectory removes the network's step-acceleration failures on all three paths but not its error. How the redundancy is resolved decides whether the joints stay inside their limits, and the time law and step scheduler set the speed limit. The arm was not run; measured backlash, skipped-step limits and the pen trace (Section~\ref{sec:hardware}) decide how much carries over.
+
+
+\section*{Declarations}
+
+\runin{Evidence classes.} \emph{Computational}: computed from the nominal forward kinematics of Section~\ref{sec:geom}. \emph{Simulated}: produced by the step-command model and a MuJoCo model with assumed values. No hardware or synthetic data are used as results.
+
+\section*{Disclosure statement}
+
+[To be completed by the authors, including disclosure of any related manuscript under review or rejected elsewhere (IR-06-2026-0342).]
+
+\section*{Funding}
+
+[To be completed by the authors.]
+
+\section*{Data availability statement}
+
+Code, the result tables behind every number in Sections~\ref{sec:phasec} and~\ref{sec:phased} (including the smoothing ablation, its protocol file and the per-run tables) and the command tables for the four planned drawing runs are in the project package (MuJoCo 4.0.1, Python, NumPy, SciPy). [A public repository, a persistent identifier and the licence of the model files are to be added before submission.]
+
+\section*{Use of generative AI}
+
+[To be confirmed by the authors:] This manuscript was prepared with the help of Claude (Anthropic). The authors checked the content and take responsibility for it.
+
+\section*{Notes on contributor(s)}
+
+[To be completed by the authors.]
+
+
+\bibliographystyle{tfnlm}
+\bibliography{refs}
+
+\end{document}

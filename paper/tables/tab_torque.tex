@@ -1,0 +1,15 @@
+\begin{table}
+\tbl{Peak actuator torque in the record model (simulated; assumed values). Largest value over the runs of each method (five seeds for the networks), joints 1 / 2 / 3, against the assumed limit of $\pm 34.3$\,mN\,m.}
+{\small\begin{tabular}{lccc} \toprule
+Method & Raw (mN\,m) & Smoothed (mN\,m) & Headroom ($\times$) \\ \midrule
+Analytic & 3.48 / 2.34 / 1.10 & 4.11 / 3.61 / 1.17 & 8.3 \\
+DLS, adaptive damping & 5.40 / 2.76 / 1.01 & 4.66 / 3.43 / 1.04 & 6.3 \\
+Pseudoinverse & 5.40 / 2.76 / 1.01 & 4.66 / 3.43 / 1.04 & 6.3 \\
+Null-space & 4.01 / 2.25 / 1.05 & 3.88 / 2.99 / 0.99 & 8.6 \\
+ANN (5 seeds) & 4.94 / 4.12 / 2.24 & 5.80 / 4.49 / 2.84 & 5.9 \\
+ANN+FABRIK (5 seeds) & 3.61 / 2.42 / 1.12 & 4.10 / 3.63 / 1.18 & 8.4 \\
+\bottomrule
+\end{tabular}}
+\tabnote{Headroom is the limit divided by the largest peak of either condition. No run saturates a motor (saturated fraction 0 in every run). The limit comes from the model file and is assumed.}
+\label{tab:torque}
+\end{table}

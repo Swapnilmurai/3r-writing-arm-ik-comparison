@@ -1,0 +1,1905 @@
+{
+ "basis": "file-consistency checks of computational/simulated deliverables; no physical validation",
+ "n_checks": 316,
+ "n_pass": 316,
+ "n_fail": 0,
+ "failed": [],
+ "results": [
+  {
+   "group": "runs",
+   "check": "14 run folders present (6 methods, ANN and ANN+FABRIK x 5 seeds)",
+   "pass": true,
+   "detail": "14: ['ANN_FABRIK_seed0', 'ANN_FABRIK_seed1', 'ANN_FABRIK_seed2', 'ANN_FABRIK_seed3', 'ANN_FABRIK_seed4', 'ANN_seed0', 'ANN_seed1', 'ANN_seed2', 'ANN_seed3', 'ANN_seed4', 'Analytic', 'DLS_adaptive', 'NullSpace', 'Pseudoinverse']"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed0",
+   "check": "A columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed0",
+   "check": "B columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed0",
+   "check": "C columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed0",
+   "check": "4961 rows, waypoint_index 0..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed0",
+   "check": "time strictly increasing and equal in A, B, C and Phase B",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed0",
+   "check": "dq and ddq equal np.gradient of q (up to CSV rounding)",
+   "pass": true,
+   "detail": "max 3.50e-05"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed0",
+   "check": "desired path identical to the verified Phase B path",
+   "pass": true,
+   "detail": "max 0.0e+00 mm"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed0",
+   "check": "error = simulated - desired; cartesian_error = hypot(error)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed0",
+   "check": "row 0 is the home pose (zero increments, zero cumulative)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed0",
+   "check": "cumulative = cumsum(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed0",
+   "check": "direction = sign(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed0",
+   "check": "cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step",
+   "pass": true,
+   "detail": "max 0.500 half-steps"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed0",
+   "check": "waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported",
+   "pass": true,
+   "detail": "IK waypoint-0 deviation from home 0.01 half-steps = 0.001 deg (largest joint)"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed0",
+   "check": "quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed0",
+   "check": "total |steps| equals phase_d_summary.csv",
+   "pass": true,
+   "detail": "7333"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed0",
+   "check": "step-quantised joint angles in *_simulated.csv agree with the cumulative steps",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed0",
+   "check": "checks.json present with the simulation-gate verdict",
+   "pass": true,
+   "detail": "passes=True"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed1",
+   "check": "A columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed1",
+   "check": "B columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed1",
+   "check": "C columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed1",
+   "check": "4961 rows, waypoint_index 0..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed1",
+   "check": "time strictly increasing and equal in A, B, C and Phase B",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed1",
+   "check": "dq and ddq equal np.gradient of q (up to CSV rounding)",
+   "pass": true,
+   "detail": "max 3.54e-05"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed1",
+   "check": "desired path identical to the verified Phase B path",
+   "pass": true,
+   "detail": "max 0.0e+00 mm"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed1",
+   "check": "error = simulated - desired; cartesian_error = hypot(error)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed1",
+   "check": "row 0 is the home pose (zero increments, zero cumulative)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed1",
+   "check": "cumulative = cumsum(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed1",
+   "check": "direction = sign(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed1",
+   "check": "cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step",
+   "pass": true,
+   "detail": "max 0.500 half-steps"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed1",
+   "check": "waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported",
+   "pass": true,
+   "detail": "IK waypoint-0 deviation from home 0.01 half-steps = 0.001 deg (largest joint)"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed1",
+   "check": "quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed1",
+   "check": "total |steps| equals phase_d_summary.csv",
+   "pass": true,
+   "detail": "7333"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed1",
+   "check": "step-quantised joint angles in *_simulated.csv agree with the cumulative steps",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed1",
+   "check": "checks.json present with the simulation-gate verdict",
+   "pass": true,
+   "detail": "passes=True"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed2",
+   "check": "A columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed2",
+   "check": "B columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed2",
+   "check": "C columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed2",
+   "check": "4961 rows, waypoint_index 0..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed2",
+   "check": "time strictly increasing and equal in A, B, C and Phase B",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed2",
+   "check": "dq and ddq equal np.gradient of q (up to CSV rounding)",
+   "pass": true,
+   "detail": "max 3.56e-05"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed2",
+   "check": "desired path identical to the verified Phase B path",
+   "pass": true,
+   "detail": "max 0.0e+00 mm"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed2",
+   "check": "error = simulated - desired; cartesian_error = hypot(error)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed2",
+   "check": "row 0 is the home pose (zero increments, zero cumulative)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed2",
+   "check": "cumulative = cumsum(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed2",
+   "check": "direction = sign(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed2",
+   "check": "cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step",
+   "pass": true,
+   "detail": "max 0.500 half-steps"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed2",
+   "check": "waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported",
+   "pass": true,
+   "detail": "IK waypoint-0 deviation from home 0.01 half-steps = 0.001 deg (largest joint)"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed2",
+   "check": "quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed2",
+   "check": "total |steps| equals phase_d_summary.csv",
+   "pass": true,
+   "detail": "7333"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed2",
+   "check": "step-quantised joint angles in *_simulated.csv agree with the cumulative steps",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed2",
+   "check": "checks.json present with the simulation-gate verdict",
+   "pass": true,
+   "detail": "passes=True"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed3",
+   "check": "A columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed3",
+   "check": "B columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed3",
+   "check": "C columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed3",
+   "check": "4961 rows, waypoint_index 0..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed3",
+   "check": "time strictly increasing and equal in A, B, C and Phase B",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed3",
+   "check": "dq and ddq equal np.gradient of q (up to CSV rounding)",
+   "pass": true,
+   "detail": "max 3.50e-05"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed3",
+   "check": "desired path identical to the verified Phase B path",
+   "pass": true,
+   "detail": "max 0.0e+00 mm"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed3",
+   "check": "error = simulated - desired; cartesian_error = hypot(error)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed3",
+   "check": "row 0 is the home pose (zero increments, zero cumulative)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed3",
+   "check": "cumulative = cumsum(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed3",
+   "check": "direction = sign(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed3",
+   "check": "cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step",
+   "pass": true,
+   "detail": "max 0.500 half-steps"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed3",
+   "check": "waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported",
+   "pass": true,
+   "detail": "IK waypoint-0 deviation from home 0.01 half-steps = 0.001 deg (largest joint)"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed3",
+   "check": "quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed3",
+   "check": "total |steps| equals phase_d_summary.csv",
+   "pass": true,
+   "detail": "7333"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed3",
+   "check": "step-quantised joint angles in *_simulated.csv agree with the cumulative steps",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed3",
+   "check": "checks.json present with the simulation-gate verdict",
+   "pass": true,
+   "detail": "passes=True"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed4",
+   "check": "A columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed4",
+   "check": "B columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed4",
+   "check": "C columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed4",
+   "check": "4961 rows, waypoint_index 0..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed4",
+   "check": "time strictly increasing and equal in A, B, C and Phase B",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed4",
+   "check": "dq and ddq equal np.gradient of q (up to CSV rounding)",
+   "pass": true,
+   "detail": "max 3.50e-05"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed4",
+   "check": "desired path identical to the verified Phase B path",
+   "pass": true,
+   "detail": "max 0.0e+00 mm"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed4",
+   "check": "error = simulated - desired; cartesian_error = hypot(error)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed4",
+   "check": "row 0 is the home pose (zero increments, zero cumulative)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed4",
+   "check": "cumulative = cumsum(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed4",
+   "check": "direction = sign(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed4",
+   "check": "cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step",
+   "pass": true,
+   "detail": "max 0.500 half-steps"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed4",
+   "check": "waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported",
+   "pass": true,
+   "detail": "IK waypoint-0 deviation from home 0.01 half-steps = 0.001 deg (largest joint)"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed4",
+   "check": "quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed4",
+   "check": "total |steps| equals phase_d_summary.csv",
+   "pass": true,
+   "detail": "7333"
+  },
+  {
+   "group": "run:ANN_FABRIK_seed4",
+   "check": "step-quantised joint angles in *_simulated.csv agree with the cumulative steps",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_FABRIK_seed4",
+   "check": "checks.json present with the simulation-gate verdict",
+   "pass": true,
+   "detail": "passes=True"
+  },
+  {
+   "group": "run:ANN_seed0",
+   "check": "A columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed0",
+   "check": "B columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed0",
+   "check": "C columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed0",
+   "check": "4961 rows, waypoint_index 0..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed0",
+   "check": "time strictly increasing and equal in A, B, C and Phase B",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed0",
+   "check": "dq and ddq equal np.gradient of q (up to CSV rounding)",
+   "pass": true,
+   "detail": "max 3.59e-05"
+  },
+  {
+   "group": "run:ANN_seed0",
+   "check": "desired path identical to the verified Phase B path",
+   "pass": true,
+   "detail": "max 0.0e+00 mm"
+  },
+  {
+   "group": "run:ANN_seed0",
+   "check": "error = simulated - desired; cartesian_error = hypot(error)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed0",
+   "check": "row 0 is the home pose (zero increments, zero cumulative)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed0",
+   "check": "cumulative = cumsum(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed0",
+   "check": "direction = sign(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed0",
+   "check": "cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step",
+   "pass": true,
+   "detail": "max 0.500 half-steps"
+  },
+  {
+   "group": "run:ANN_seed0",
+   "check": "waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported",
+   "pass": true,
+   "detail": "IK waypoint-0 deviation from home 6.41 half-steps = 0.563 deg (largest joint)"
+  },
+  {
+   "group": "run:ANN_seed0",
+   "check": "quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed0",
+   "check": "total |steps| equals phase_d_summary.csv",
+   "pass": true,
+   "detail": "7364"
+  },
+  {
+   "group": "run:ANN_seed0",
+   "check": "step-quantised joint angles in *_simulated.csv agree with the cumulative steps",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed0",
+   "check": "checks.json present with the simulation-gate verdict",
+   "pass": true,
+   "detail": "passes=True"
+  },
+  {
+   "group": "run:ANN_seed1",
+   "check": "A columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed1",
+   "check": "B columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed1",
+   "check": "C columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed1",
+   "check": "4961 rows, waypoint_index 0..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed1",
+   "check": "time strictly increasing and equal in A, B, C and Phase B",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed1",
+   "check": "dq and ddq equal np.gradient of q (up to CSV rounding)",
+   "pass": true,
+   "detail": "max 3.50e-05"
+  },
+  {
+   "group": "run:ANN_seed1",
+   "check": "desired path identical to the verified Phase B path",
+   "pass": true,
+   "detail": "max 0.0e+00 mm"
+  },
+  {
+   "group": "run:ANN_seed1",
+   "check": "error = simulated - desired; cartesian_error = hypot(error)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed1",
+   "check": "row 0 is the home pose (zero increments, zero cumulative)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed1",
+   "check": "cumulative = cumsum(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed1",
+   "check": "direction = sign(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed1",
+   "check": "cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step",
+   "pass": true,
+   "detail": "max 0.500 half-steps"
+  },
+  {
+   "group": "run:ANN_seed1",
+   "check": "waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported",
+   "pass": true,
+   "detail": "IK waypoint-0 deviation from home 18.09 half-steps = 1.590 deg (largest joint)"
+  },
+  {
+   "group": "run:ANN_seed1",
+   "check": "quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed1",
+   "check": "total |steps| equals phase_d_summary.csv",
+   "pass": true,
+   "detail": "7359"
+  },
+  {
+   "group": "run:ANN_seed1",
+   "check": "step-quantised joint angles in *_simulated.csv agree with the cumulative steps",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed1",
+   "check": "checks.json present with the simulation-gate verdict",
+   "pass": true,
+   "detail": "passes=False"
+  },
+  {
+   "group": "run:ANN_seed2",
+   "check": "A columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed2",
+   "check": "B columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed2",
+   "check": "C columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed2",
+   "check": "4961 rows, waypoint_index 0..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed2",
+   "check": "time strictly increasing and equal in A, B, C and Phase B",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed2",
+   "check": "dq and ddq equal np.gradient of q (up to CSV rounding)",
+   "pass": true,
+   "detail": "max 3.51e-05"
+  },
+  {
+   "group": "run:ANN_seed2",
+   "check": "desired path identical to the verified Phase B path",
+   "pass": true,
+   "detail": "max 0.0e+00 mm"
+  },
+  {
+   "group": "run:ANN_seed2",
+   "check": "error = simulated - desired; cartesian_error = hypot(error)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed2",
+   "check": "row 0 is the home pose (zero increments, zero cumulative)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed2",
+   "check": "cumulative = cumsum(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed2",
+   "check": "direction = sign(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed2",
+   "check": "cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step",
+   "pass": true,
+   "detail": "max 0.500 half-steps"
+  },
+  {
+   "group": "run:ANN_seed2",
+   "check": "waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported",
+   "pass": true,
+   "detail": "IK waypoint-0 deviation from home 11.75 half-steps = 1.032 deg (largest joint)"
+  },
+  {
+   "group": "run:ANN_seed2",
+   "check": "quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed2",
+   "check": "total |steps| equals phase_d_summary.csv",
+   "pass": true,
+   "detail": "7492"
+  },
+  {
+   "group": "run:ANN_seed2",
+   "check": "step-quantised joint angles in *_simulated.csv agree with the cumulative steps",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed2",
+   "check": "checks.json present with the simulation-gate verdict",
+   "pass": true,
+   "detail": "passes=True"
+  },
+  {
+   "group": "run:ANN_seed3",
+   "check": "A columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed3",
+   "check": "B columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed3",
+   "check": "C columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed3",
+   "check": "4961 rows, waypoint_index 0..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed3",
+   "check": "time strictly increasing and equal in A, B, C and Phase B",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed3",
+   "check": "dq and ddq equal np.gradient of q (up to CSV rounding)",
+   "pass": true,
+   "detail": "max 3.53e-05"
+  },
+  {
+   "group": "run:ANN_seed3",
+   "check": "desired path identical to the verified Phase B path",
+   "pass": true,
+   "detail": "max 0.0e+00 mm"
+  },
+  {
+   "group": "run:ANN_seed3",
+   "check": "error = simulated - desired; cartesian_error = hypot(error)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed3",
+   "check": "row 0 is the home pose (zero increments, zero cumulative)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed3",
+   "check": "cumulative = cumsum(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed3",
+   "check": "direction = sign(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed3",
+   "check": "cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step",
+   "pass": true,
+   "detail": "max 0.500 half-steps"
+  },
+  {
+   "group": "run:ANN_seed3",
+   "check": "waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported",
+   "pass": true,
+   "detail": "IK waypoint-0 deviation from home 6.31 half-steps = 0.555 deg (largest joint)"
+  },
+  {
+   "group": "run:ANN_seed3",
+   "check": "quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed3",
+   "check": "total |steps| equals phase_d_summary.csv",
+   "pass": true,
+   "detail": "7350"
+  },
+  {
+   "group": "run:ANN_seed3",
+   "check": "step-quantised joint angles in *_simulated.csv agree with the cumulative steps",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed3",
+   "check": "checks.json present with the simulation-gate verdict",
+   "pass": true,
+   "detail": "passes=False"
+  },
+  {
+   "group": "run:ANN_seed4",
+   "check": "A columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed4",
+   "check": "B columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed4",
+   "check": "C columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed4",
+   "check": "4961 rows, waypoint_index 0..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed4",
+   "check": "time strictly increasing and equal in A, B, C and Phase B",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed4",
+   "check": "dq and ddq equal np.gradient of q (up to CSV rounding)",
+   "pass": true,
+   "detail": "max 3.50e-05"
+  },
+  {
+   "group": "run:ANN_seed4",
+   "check": "desired path identical to the verified Phase B path",
+   "pass": true,
+   "detail": "max 0.0e+00 mm"
+  },
+  {
+   "group": "run:ANN_seed4",
+   "check": "error = simulated - desired; cartesian_error = hypot(error)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed4",
+   "check": "row 0 is the home pose (zero increments, zero cumulative)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed4",
+   "check": "cumulative = cumsum(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed4",
+   "check": "direction = sign(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed4",
+   "check": "cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step",
+   "pass": true,
+   "detail": "max 0.500 half-steps"
+  },
+  {
+   "group": "run:ANN_seed4",
+   "check": "waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported",
+   "pass": true,
+   "detail": "IK waypoint-0 deviation from home 1.73 half-steps = 0.152 deg (largest joint)"
+  },
+  {
+   "group": "run:ANN_seed4",
+   "check": "quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed4",
+   "check": "total |steps| equals phase_d_summary.csv",
+   "pass": true,
+   "detail": "7425"
+  },
+  {
+   "group": "run:ANN_seed4",
+   "check": "step-quantised joint angles in *_simulated.csv agree with the cumulative steps",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:ANN_seed4",
+   "check": "checks.json present with the simulation-gate verdict",
+   "pass": true,
+   "detail": "passes=True"
+  },
+  {
+   "group": "run:Analytic",
+   "check": "A columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:Analytic",
+   "check": "B columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:Analytic",
+   "check": "C columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:Analytic",
+   "check": "4961 rows, waypoint_index 0..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:Analytic",
+   "check": "time strictly increasing and equal in A, B, C and Phase B",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:Analytic",
+   "check": "dq and ddq equal np.gradient of q (up to CSV rounding)",
+   "pass": true,
+   "detail": "max 3.53e-05"
+  },
+  {
+   "group": "run:Analytic",
+   "check": "desired path identical to the verified Phase B path",
+   "pass": true,
+   "detail": "max 0.0e+00 mm"
+  },
+  {
+   "group": "run:Analytic",
+   "check": "error = simulated - desired; cartesian_error = hypot(error)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:Analytic",
+   "check": "row 0 is the home pose (zero increments, zero cumulative)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:Analytic",
+   "check": "cumulative = cumsum(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:Analytic",
+   "check": "direction = sign(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:Analytic",
+   "check": "cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step",
+   "pass": true,
+   "detail": "max 0.500 half-steps"
+  },
+  {
+   "group": "run:Analytic",
+   "check": "waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported",
+   "pass": true,
+   "detail": "IK waypoint-0 deviation from home 0.00 half-steps = 0.000 deg (largest joint)"
+  },
+  {
+   "group": "run:Analytic",
+   "check": "quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:Analytic",
+   "check": "total |steps| equals phase_d_summary.csv",
+   "pass": true,
+   "detail": "7333"
+  },
+  {
+   "group": "run:Analytic",
+   "check": "step-quantised joint angles in *_simulated.csv agree with the cumulative steps",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:Analytic",
+   "check": "checks.json present with the simulation-gate verdict",
+   "pass": true,
+   "detail": "passes=True"
+  },
+  {
+   "group": "run:DLS_adaptive",
+   "check": "A columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:DLS_adaptive",
+   "check": "B columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:DLS_adaptive",
+   "check": "C columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:DLS_adaptive",
+   "check": "4961 rows, waypoint_index 0..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:DLS_adaptive",
+   "check": "time strictly increasing and equal in A, B, C and Phase B",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:DLS_adaptive",
+   "check": "dq and ddq equal np.gradient of q (up to CSV rounding)",
+   "pass": true,
+   "detail": "max 3.50e-05"
+  },
+  {
+   "group": "run:DLS_adaptive",
+   "check": "desired path identical to the verified Phase B path",
+   "pass": true,
+   "detail": "max 0.0e+00 mm"
+  },
+  {
+   "group": "run:DLS_adaptive",
+   "check": "error = simulated - desired; cartesian_error = hypot(error)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:DLS_adaptive",
+   "check": "row 0 is the home pose (zero increments, zero cumulative)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:DLS_adaptive",
+   "check": "cumulative = cumsum(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:DLS_adaptive",
+   "check": "direction = sign(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:DLS_adaptive",
+   "check": "cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step",
+   "pass": true,
+   "detail": "max 0.500 half-steps"
+  },
+  {
+   "group": "run:DLS_adaptive",
+   "check": "waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported",
+   "pass": true,
+   "detail": "IK waypoint-0 deviation from home 0.00 half-steps = 0.000 deg (largest joint)"
+  },
+  {
+   "group": "run:DLS_adaptive",
+   "check": "quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:DLS_adaptive",
+   "check": "total |steps| equals phase_d_summary.csv",
+   "pass": true,
+   "detail": "7341"
+  },
+  {
+   "group": "run:DLS_adaptive",
+   "check": "step-quantised joint angles in *_simulated.csv agree with the cumulative steps",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:DLS_adaptive",
+   "check": "checks.json present with the simulation-gate verdict",
+   "pass": true,
+   "detail": "passes=False"
+  },
+  {
+   "group": "run:NullSpace",
+   "check": "A columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:NullSpace",
+   "check": "B columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:NullSpace",
+   "check": "C columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:NullSpace",
+   "check": "4961 rows, waypoint_index 0..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:NullSpace",
+   "check": "time strictly increasing and equal in A, B, C and Phase B",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:NullSpace",
+   "check": "dq and ddq equal np.gradient of q (up to CSV rounding)",
+   "pass": true,
+   "detail": "max 3.50e-05"
+  },
+  {
+   "group": "run:NullSpace",
+   "check": "desired path identical to the verified Phase B path",
+   "pass": true,
+   "detail": "max 0.0e+00 mm"
+  },
+  {
+   "group": "run:NullSpace",
+   "check": "error = simulated - desired; cartesian_error = hypot(error)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:NullSpace",
+   "check": "row 0 is the home pose (zero increments, zero cumulative)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:NullSpace",
+   "check": "cumulative = cumsum(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:NullSpace",
+   "check": "direction = sign(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:NullSpace",
+   "check": "cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step",
+   "pass": true,
+   "detail": "max 0.500 half-steps"
+  },
+  {
+   "group": "run:NullSpace",
+   "check": "waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported",
+   "pass": true,
+   "detail": "IK waypoint-0 deviation from home 0.00 half-steps = 0.000 deg (largest joint)"
+  },
+  {
+   "group": "run:NullSpace",
+   "check": "quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:NullSpace",
+   "check": "total |steps| equals phase_d_summary.csv",
+   "pass": true,
+   "detail": "7152"
+  },
+  {
+   "group": "run:NullSpace",
+   "check": "step-quantised joint angles in *_simulated.csv agree with the cumulative steps",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:NullSpace",
+   "check": "checks.json present with the simulation-gate verdict",
+   "pass": true,
+   "detail": "passes=True"
+  },
+  {
+   "group": "run:Pseudoinverse",
+   "check": "A columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:Pseudoinverse",
+   "check": "B columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:Pseudoinverse",
+   "check": "C columns exactly as specified",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:Pseudoinverse",
+   "check": "4961 rows, waypoint_index 0..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:Pseudoinverse",
+   "check": "time strictly increasing and equal in A, B, C and Phase B",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:Pseudoinverse",
+   "check": "dq and ddq equal np.gradient of q (up to CSV rounding)",
+   "pass": true,
+   "detail": "max 3.50e-05"
+  },
+  {
+   "group": "run:Pseudoinverse",
+   "check": "desired path identical to the verified Phase B path",
+   "pass": true,
+   "detail": "max 0.0e+00 mm"
+  },
+  {
+   "group": "run:Pseudoinverse",
+   "check": "error = simulated - desired; cartesian_error = hypot(error)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:Pseudoinverse",
+   "check": "row 0 is the home pose (zero increments, zero cumulative)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:Pseudoinverse",
+   "check": "cumulative = cumsum(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:Pseudoinverse",
+   "check": "direction = sign(incremental)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:Pseudoinverse",
+   "check": "cumulative = nearest half-step of (q x 4096/360) - home(-512) for waypoints 1..4960; error <= 0.5 half-step",
+   "pass": true,
+   "detail": "max 0.500 half-steps"
+  },
+  {
+   "group": "run:Pseudoinverse",
+   "check": "waypoint 0 is forced to the home pose in the step plan (plan counts are referenced to home); IK start deviation reported",
+   "pass": true,
+   "detail": "IK waypoint-0 deviation from home 0.00 half-steps = 0.000 deg (largest joint)"
+  },
+  {
+   "group": "run:Pseudoinverse",
+   "check": "quantisation error <= half a half-step (0.0439 deg) for waypoints 1..4960",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:Pseudoinverse",
+   "check": "total |steps| equals phase_d_summary.csv",
+   "pass": true,
+   "detail": "7341"
+  },
+  {
+   "group": "run:Pseudoinverse",
+   "check": "step-quantised joint angles in *_simulated.csv agree with the cumulative steps",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "run:Pseudoinverse",
+   "check": "checks.json present with the simulation-gate verdict",
+   "pass": true,
+   "detail": "passes=False"
+  },
+  {
+   "group": "arduino:Analytic",
+   "check": "exported",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:Analytic",
+   "check": "header interval count = 4960 and arrays have that length",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:Analytic",
+   "check": "header step table equals motor_steps_ROBOT.csv increments (rows 1..4960)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:Analytic",
+   "check": "header durations equal Phase B time differences within 0.1 ms",
+   "pass": true,
+   "detail": "max 0.0 us"
+  },
+  {
+   "group": "arduino:Analytic",
+   "check": "ROBOT_TOTAL_TIME_US = sum of durations",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:Analytic",
+   "check": "ROBOT_FINAL_CUM equals the final cumulative steps",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:Analytic",
+   "check": "FNV-1a recomputed independently equals the header constant",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:Analytic",
+   "check": "arduino CSV equals the header table",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:Analytic",
+   "check": "arduino CSV cumulative_at_end equals cumsum",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:Analytic",
+   "check": "sketch file is the exported copy of the source sketch",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:Analytic",
+   "check": "no 'physically validated' claim without a negation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:NullSpace",
+   "check": "exported",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:NullSpace",
+   "check": "header interval count = 4960 and arrays have that length",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:NullSpace",
+   "check": "header step table equals motor_steps_ROBOT.csv increments (rows 1..4960)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:NullSpace",
+   "check": "header durations equal Phase B time differences within 0.1 ms",
+   "pass": true,
+   "detail": "max 0.0 us"
+  },
+  {
+   "group": "arduino:NullSpace",
+   "check": "ROBOT_TOTAL_TIME_US = sum of durations",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:NullSpace",
+   "check": "ROBOT_FINAL_CUM equals the final cumulative steps",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:NullSpace",
+   "check": "FNV-1a recomputed independently equals the header constant",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:NullSpace",
+   "check": "arduino CSV equals the header table",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:NullSpace",
+   "check": "arduino CSV cumulative_at_end equals cumsum",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:NullSpace",
+   "check": "sketch file is the exported copy of the source sketch",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:NullSpace",
+   "check": "no 'physically validated' claim without a negation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:ANN",
+   "check": "exported",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:ANN",
+   "check": "header interval count = 4960 and arrays have that length",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:ANN",
+   "check": "header step table equals motor_steps_ROBOT.csv increments (rows 1..4960)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:ANN",
+   "check": "header durations equal Phase B time differences within 0.1 ms",
+   "pass": true,
+   "detail": "max 0.0 us"
+  },
+  {
+   "group": "arduino:ANN",
+   "check": "ROBOT_TOTAL_TIME_US = sum of durations",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:ANN",
+   "check": "ROBOT_FINAL_CUM equals the final cumulative steps",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:ANN",
+   "check": "FNV-1a recomputed independently equals the header constant",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:ANN",
+   "check": "arduino CSV equals the header table",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:ANN",
+   "check": "arduino CSV cumulative_at_end equals cumsum",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:ANN",
+   "check": "sketch file is the exported copy of the source sketch",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:ANN",
+   "check": "no 'physically validated' claim without a negation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:ANN_FABRIK",
+   "check": "exported",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:ANN_FABRIK",
+   "check": "header interval count = 4960 and arrays have that length",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:ANN_FABRIK",
+   "check": "header step table equals motor_steps_ROBOT.csv increments (rows 1..4960)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:ANN_FABRIK",
+   "check": "header durations equal Phase B time differences within 0.1 ms",
+   "pass": true,
+   "detail": "max 0.0 us"
+  },
+  {
+   "group": "arduino:ANN_FABRIK",
+   "check": "ROBOT_TOTAL_TIME_US = sum of durations",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:ANN_FABRIK",
+   "check": "ROBOT_FINAL_CUM equals the final cumulative steps",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:ANN_FABRIK",
+   "check": "FNV-1a recomputed independently equals the header constant",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:ANN_FABRIK",
+   "check": "arduino CSV equals the header table",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:ANN_FABRIK",
+   "check": "arduino CSV cumulative_at_end equals cumsum",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:ANN_FABRIK",
+   "check": "sketch file is the exported copy of the source sketch",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:ANN_FABRIK",
+   "check": "no 'physically validated' claim without a negation",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:DLS_adaptive",
+   "check": "NOT exported (fails simulation safety gates)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:Pseudoinverse",
+   "check": "NOT exported (fails simulation safety gates)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "arduino:host_test",
+   "check": "mock-Arduino host test: every scenario verified",
+   "pass": true,
+   "detail": "16/16 scenarios (mock API, not hardware)"
+  },
+  {
+   "group": "phase_c",
+   "check": "all six methods present",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "phase_c",
+   "check": "ANN: five seeds 0..4 plus mean and SD rows",
+   "pass": true,
+   "detail": "variants: ['seed0', 'seed1', 'seed2', 'seed3', 'seed4', 'mean_over_5_seeds', 'sd_over_5_seeds']"
+  },
+  {
+   "group": "phase_c",
+   "check": "ANN_FABRIK: five seeds 0..4 plus mean and SD rows",
+   "pass": true,
+   "detail": "variants: ['seed0', 'seed1', 'seed2', 'seed3', 'seed4', 'mean_over_5_seeds', 'sd_over_5_seeds']"
+  },
+  {
+   "group": "phase_c",
+   "check": "Phase B reference reproduced (reference_check.csv all match)",
+   "pass": true,
+   "detail": "18 rows"
+  },
+  {
+   "group": "phase_c",
+   "check": "ANN: no path leakage (min train/val distance to the ROBOT path >= 1 mm) and the split sizes add up",
+   "pass": true,
+   "detail": "train 201856 + val 50464 + test 63654 + removed-near-path 2295 = 318269"
+  },
+  {
+   "group": "phase_c",
+   "check": "ANN seed 0 model file present",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "phase_c",
+   "check": "ANN seed 1 model file present",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "phase_c",
+   "check": "ANN seed 2 model file present",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "phase_c",
+   "check": "ANN seed 3 model file present",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "phase_c",
+   "check": "ANN seed 4 model file present",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "phase_c",
+   "check": "Analytic reproduces the Phase B path to machine precision (<1e-9 mm RMSE)",
+   "pass": true,
+   "detail": "3.57e-14"
+  },
+  {
+   "group": "files",
+   "check": "exists: IK_comparison_report.pdf",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "files",
+   "check": "exists: phase_c/IK_comparison_results.csv",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "files",
+   "check": "exists: video/ROBOT_MuJoCo_Analytic.mp4",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "files",
+   "check": "exists: video/ROBOT_pen_trails_comparison.mp4",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "files",
+   "check": "exists: hardware_experiment/measurement_template.xlsx",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "files",
+   "check": "exists: hardware_experiment/parameters_to_measure.csv",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "files",
+   "check": "exists: hardware_experiment/run_log_template.csv",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "files",
+   "check": "figure exists: C1_workspace_and_ROBOT_path",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "files",
+   "check": "figure exists: C2_cartesian_error_vs_time",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "files",
+   "check": "figure exists: C3_joint_angles",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "files",
+   "check": "figure exists: C4_joint_velocities",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "files",
+   "check": "figure exists: C5_joint_accelerations",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "files",
+   "check": "figure exists: D1_desired_vs_simulated_path",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "files",
+   "check": "figure exists: D2_pen_error_step_model_and_mujoco",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "files",
+   "check": "figure exists: D3_step_quantisation_error",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "group": "files",
+   "check": "report PDF opens and has pages",
+   "pass": true,
+   "detail": "15 pages"
+  },
+  {
+   "group": "files",
+   "check": "video decodes: ROBOT_MuJoCo_Analytic.mp4",
+   "pass": true,
+   "detail": "h264 960x720 538 frames 21.5 s"
+  },
+  {
+   "group": "files",
+   "check": "video decodes: ROBOT_pen_trails_comparison.mp4",
+   "pass": true,
+   "detail": "h264 960x720 538 frames 21.5 s"
+  },
+  {
+   "group": "files",
+   "check": "hardware template recalculated by LibreOffice without formula errors",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

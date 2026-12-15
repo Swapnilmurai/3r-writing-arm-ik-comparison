@@ -1,0 +1,78 @@
+[
+ {
+  "method": "Analytic",
+  "run": "Analytic",
+  "exported": true,
+  "intervals": 4960,
+  "total_time_s": 81.6578,
+  "final_cumulative_steps": [
+   1399,
+   -537,
+   -247
+  ],
+  "total_steps": 7333,
+  "fnv1a": 4134527728,
+  "flash_bytes_tables": 34720,
+  "max_steps_per_interval": 2
+ },
+ {
+  "method": "NullSpace",
+  "run": "NullSpace",
+  "exported": true,
+  "intervals": 4960,
+  "total_time_s": 81.6578,
+  "final_cumulative_steps": [
+   1369,
+   -494,
+   -327
+  ],
+  "total_steps": 7152,
+  "fnv1a": 3593810091,
+  "flash_bytes_tables": 34720,
+  "max_steps_per_interval": 2
+ },
+ {
+  "method": "ANN",
+  "run": "ANN_seed4",
+  "exported": true,
+  "intervals": 4960,
+  "total_time_s": 81.6578,
+  "final_cumulative_steps": [
+   1404,
+   -530,
+   -263
+  ],
+  "total_steps": 7425,
+  "fnv1a": 1725507824,
+  "flash_bytes_tables": 34720,
+  "max_steps_per_interval": 3
+ },
+ {
+  "method": "ANN_FABRIK",
+  "run": "ANN_FABRIK_seed4",
+  "exported": true,
+  "intervals": 4960,
+  "total_time_s": 81.6578,
+  "final_cumulative_steps": [
+   1399,
+   -537,
+   -247
+  ],
+  "total_steps": 7333,
+  "fnv1a": 4179730534,
+  "flash_bytes_tables": 34720,
+  "max_steps_per_interval": 2
+ },
+ {
+  "method": "DLS_adaptive",
+  "run": "DLS_adaptive",
+  "exported": false,
+  "reason": "joint planning-limit violations in step space; joint limit violations at step events; joint planning margin violated in MuJoCo log; IK solution outside joint limits / planning margin"
+ },
+ {
+  "method": "Pseudoinverse",
+  "run": "Pseudoinverse",
+  "exported": false,
+  "reason": "joint planning-limit violations in step space; joint limit violations at step events; joint planning margin violated in MuJoCo log; IK solution outside joint limits / planning margin"
+ }
+]
